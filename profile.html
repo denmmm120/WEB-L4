@@ -12,7 +12,7 @@
   <body class="page page--profile">
     <%- include('src/partials/header.ejs', { page: 'profile' }) %>
 
-    <main class="main" id="main-content">
+    <main class="main" id="main-content" tabindex="-1">
       <h1 class="main__title" data-i18n="profile.title">Account Settings</h1>
 
       <div class="profile-layout">
@@ -60,20 +60,24 @@
               Update your personal details and personal profile.
             </p>
 
-            <form class="form" action="./profile.html" method="post">
+            <form class="form" data-settings-form="Personal" novalidate>
               <div class="form__field">
                 <label for="full-name" class="form__label" data-i18n="form.fullName">Full Name</label>
-                <input type="text" id="full-name" name="fullName" class="form__input" value="Denys Mokhyr" autocomplete="name" required />
+                <input
+                  type="text" id="full-name" name="fullName" class="form__input" value="Denys Mokhyr" autocomplete="name"
+                  required minlength="2" maxlength="50" pattern="[A-Za-z][A-Za-z' \-]*[A-Za-z]"
+                  data-msg-pattern="Use Latin letters, spaces, apostrophes or dashes."
+                />
               </div>
 
               <div class="form__field">
                 <label for="user-email" class="form__label" data-i18n="form.email">Email Address</label>
-                <input type="email" id="user-email" name="email" class="form__input" value="denys.mokhyr@example.com" autocomplete="email" required />
+                <input type="email" id="user-email" name="email" class="form__input" value="denys.mokhyr@example.com" autocomplete="email" required maxlength="80" />
               </div>
 
               <div class="form__field">
                 <label for="base-currency" class="form__label" data-i18n="form.baseCurrency">Base Currency</label>
-                <select id="base-currency" name="baseCurrency" class="form__select">
+                <select id="base-currency" name="baseCurrency" class="form__select" required>
                   <option value="USD" selected>USD ($)</option>
                   <option value="EUR">EUR (€)</option>
                   <option value="UAH">UAH (₴)</option>
@@ -83,12 +87,30 @@
 
               <div class="form__field">
                 <label for="time-zone" class="form__label" data-i18n="form.timeZone">Time Zone</label>
-                <select id="time-zone" name="timeZone" class="form__select">
+                <select id="time-zone" name="timeZone" class="form__select" required>
                   <option value="Europe/London">UTC+0:00 London</option>
                   <option value="Europe/Berlin">UTC+1:00 Berlin</option>
                   <option value="Europe/Kyiv" selected>UTC+2:00 Kyiv</option>
                   <option value="America/New_York">UTC−5:00 New York</option>
                 </select>
+              </div>
+
+              <div class="form__field">
+                <label for="phone" class="form__label">Phone (optional)</label>
+                <input
+                  type="tel" id="phone" name="phone" class="form__input" autocomplete="tel" placeholder="+380 67 123 4567"
+                  maxlength="20" pattern="\+?[0-9 \(\)\-]{7,20}"
+                  data-msg-pattern="Use digits, spaces, brackets or dashes, e.g. +380 67 123 4567."
+                />
+              </div>
+
+              <div class="form__field">
+                <label for="monthly-budget" class="form__label">Monthly investment budget, USD</label>
+                <input
+                  type="number" id="monthly-budget" name="monthlyBudget" class="form__input" value="500"
+                  required min="10" max="1000000" step="10" inputmode="numeric"
+                  data-msg-min="The budget must be at least $10." data-msg-step="Use whole tens of dollars, e.g. 250."
+                />
               </div>
 
               <div class="form__actions">
@@ -100,7 +122,7 @@
 
           <section class="settings-panel" id="security" aria-labelledby="security-title">
             <h2 id="security-title" class="settings-panel__title" data-i18n="profile.navSecurity">Security &amp; 2FA</h2>
-            <form class="form" action="./profile.html" method="post">
+            <form class="form" data-settings-form="Security" novalidate>
               <div class="form__field form__field--checkbox">
                 <input type="checkbox" id="two-factor" name="twoFactor" class="form__checkbox" checked />
                 <label for="two-factor" class="form__label" data-i18n="form.twoFactor">Enable two-factor authentication (2FA)</label>
@@ -113,7 +135,7 @@
 
           <section class="settings-panel" id="notifications" aria-labelledby="notifications-title">
             <h2 id="notifications-title" class="settings-panel__title" data-i18n="profile.navNotifications">Notifications</h2>
-            <form class="form" action="./profile.html" method="post">
+            <form class="form" data-settings-form="Notification" novalidate>
               <fieldset class="form__group">
                 <legend class="form__legend" data-i18n="form.emailAlerts">Email alerts</legend>
                 <div class="form__field form__field--checkbox">
@@ -125,6 +147,13 @@
                   <label for="weekly-report" class="form__label" data-i18n="form.weeklyReport">Weekly portfolio report</label>
                 </div>
               </fieldset>
+              <div class="form__field">
+                <label for="alert-threshold" class="form__label">Alert when the price moves by, %</label>
+                <input
+                  type="number" id="alert-threshold" name="alertThreshold" class="form__input" value="5"
+                  required min="1" max="50" step="0.5" inputmode="decimal"
+                />
+              </div>
               <div class="form__actions">
                 <button type="submit" class="btn btn--primary" data-i18n="btn.save">Save Changes</button>
               </div>
@@ -161,5 +190,6 @@
     </main>
 
     <%- include('src/partials/footer.ejs') %>
+    <%- include('src/partials/transaction-dialog.ejs') %>
   </body>
 </html>

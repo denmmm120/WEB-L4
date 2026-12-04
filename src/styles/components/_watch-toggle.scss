@@ -1,0 +1,47 @@
+@use "../abstracts" as *;
+
+$_star-color: #fbbf24;
+
+.watch-toggle {
+  @include transition(color, background-color, border-color, opacity);
+
+  &__icon {
+    @include flex-center;
+    width: rem(20);
+    font-size: rem(20);
+    line-height: 1;
+
+    &::before {
+      content: "☆";
+    }
+  }
+
+  &[aria-pressed="true"] &__icon {
+    color: $_star-color;
+
+    &::before {
+      content: "★";
+    }
+  }
+
+  &--icon {
+    @include reset-button;
+    @include flex-center;
+    color: color(text-muted);
+    width: rem(40);
+    height: rem(40);
+    border-radius: radius(md);
+
+    @include hover {
+      background-color: color(surface-alt);
+      color: $_star-color;
+    }
+
+    @include focus-visible;
+  }
+
+  &--pending {
+    opacity: 0.6;
+    cursor: progress;
+  }
+}

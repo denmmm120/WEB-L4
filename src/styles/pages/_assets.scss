@@ -22,3 +22,38 @@
     padding: space(2);
   }
 }
+
+.assets-toolbar {
+  @include mq(md) {
+    flex-wrap: wrap;
+  }
+
+  &__selects {
+    @include flex($gap: 3, $wrap: wrap);
+  }
+}
+
+.assets-summary {
+  @include flex-between(3);
+  @include text(small);
+  min-height: rem(32);
+  margin-bottom: space(3);
+  color: color(text-muted);
+
+  &__text {
+    @include flex($align: center, $gap: 2);
+  }
+}
+
+.assets-view[hidden],
+.asset-view[hidden] {
+  display: none;
+}
+
+.assets-table__th[aria-sort="ascending"]::after {
+  content: " ↑";
+}
+
+.assets-table__th[aria-sort="descending"]::after {
+  content: " ↓";
+}

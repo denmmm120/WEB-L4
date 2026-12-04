@@ -1,0 +1,44 @@
+@use "../abstracts" as *;
+
+.pagination {
+  margin-top: space(5);
+
+  &[hidden] {
+    display: none;
+  }
+
+  &__list {
+    @include reset-list;
+    @include flex-center(2);
+    flex-wrap: wrap;
+  }
+
+  &__btn {
+    @extend %chip;
+    @include numeric;
+    min-width: rem(40);
+    min-height: rem(40);
+    padding-inline: space(3);
+
+    &:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    &--current {
+      @extend %chip-active;
+      cursor: default;
+    }
+
+    &--step {
+      @include mq($until: md) {
+        padding-inline: space(2);
+      }
+    }
+  }
+
+  &__gap {
+    padding-inline: space(1);
+    color: color(text-muted);
+  }
+}

@@ -135,3 +135,85 @@
 .transaction-history {
   @extend %surface;
 }
+
+.back-link {
+  @include text(small);
+  display: inline-flex;
+  margin-bottom: space(4);
+  border-radius: radius(sm);
+  color: color(text-muted);
+
+  @include hover {
+    color: color(primary);
+  }
+}
+
+.asset-hero {
+  &__heading {
+    @include stack(2);
+  }
+
+  &__logo img {
+    width: 100%;
+    height: 100%;
+  }
+
+  &__title:focus {
+    outline: none;
+  }
+
+  &__title:focus-visible {
+    @include focus-ring;
+  }
+
+  &__symbol {
+    color: color(text-muted);
+    font-weight: weight(medium);
+  }
+
+  &__tags {
+    @include flex($gap: 2, $wrap: wrap);
+  }
+}
+
+.asset__description {
+  max-width: rem(720);
+  color: color(text-muted);
+}
+
+.asset-chart {
+  &__header {
+    @include flex-between(3);
+    flex-wrap: wrap;
+  }
+
+  &__title {
+    margin-bottom: 0;
+  }
+
+  &__change {
+    @include text(small);
+    @include trend;
+    font-weight: weight(semibold);
+  }
+
+  &__line {
+    &--positive {
+      stroke: color(positive);
+    }
+
+    &--negative {
+      stroke: color(negative);
+      filter: drop-shadow(0 6px 10px translucent(color(negative), 35%));
+    }
+  }
+}
+
+.transaction-history__header {
+  @include flex-between(3);
+  margin-bottom: space(3);
+
+  .section-title {
+    margin-bottom: 0;
+  }
+}

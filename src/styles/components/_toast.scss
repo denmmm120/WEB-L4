@@ -1,0 +1,43 @@
+@use "../abstracts" as *;
+
+.toast-region {
+  @include stack(2);
+  position: fixed;
+  z-index: z(skip-link);
+  right: space(4);
+  bottom: space(4);
+  left: space(4);
+  align-items: center;
+  pointer-events: none;
+
+  @include mq(md) {
+    left: auto;
+    align-items: flex-end;
+  }
+}
+
+.toast {
+  @include text(small);
+  @include animate(slide-up);
+  max-width: rem(420);
+  padding: space(3) space(4);
+  border: 1px solid color(border-strong);
+  border-left-width: 4px;
+  border-radius: radius(md);
+  background-color: color(surface-alt);
+  color: color(text);
+  box-shadow: shadow(md);
+  pointer-events: auto;
+
+  &--success {
+    border-left-color: color(positive);
+  }
+
+  &--error {
+    border-left-color: color(negative);
+  }
+
+  &--leaving {
+    @include animate(fade-out, fast);
+  }
+}

@@ -1,0 +1,20 @@
+@use "../abstracts" as *;
+
+.coin-fallback {
+  @include flex-center;
+  display: inline-flex;
+  flex: none;
+  vertical-align: middle;
+  border-radius: 50%;
+  background-color: hsl(var(--coin-hue, 220) 55% 32%);
+  color: hsl(var(--coin-hue, 220) 90% 88%);
+  font-size: 0.62em;
+  font-weight: weight(bold);
+  letter-spacing: 0.02em;
+  line-height: 1;
+  overflow: hidden;
+
+  .asset-hero & {
+    font-size: rem(16);
+  }
+}

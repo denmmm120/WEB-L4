@@ -7,7 +7,7 @@ const __dirname = path.dirname(__filename);
 
 export default (env, argv) => {
   const isProduction = argv.mode === 'production';
-  
+
   return {
     entry: './src/js/main.js',
     output: {

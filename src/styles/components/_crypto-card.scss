@@ -95,3 +95,23 @@
     font-weight: weight(semibold);
   }
 }
+
+.crypto-card__sparkline {
+  &--positive .crypto-card__sparkline-line {
+    stroke: color(positive);
+  }
+
+  &--negative .crypto-card__sparkline-line {
+    stroke: color(negative);
+  }
+}
+
+.crypto-card--skeleton {
+  grid-template-areas: none;
+  min-height: rem(150);
+  align-content: center;
+
+  .skeleton:last-child {
+    width: 60%;
+  }
+}

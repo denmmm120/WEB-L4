@@ -1,8 +1,7 @@
-<%# Site header. Param: page ('dashboard' | 'assets' | 'details' | 'profile') -%>
 <% const links = [
   { id: 'dashboard', href: './index.html', label: 'Dashboard', key: 'nav.dashboard' },
   { id: 'assets', href: './assets.html', label: 'Assets', key: 'nav.assets' },
-  { id: 'details', href: './asset-details.html', label: 'Asset Details', key: 'nav.details' },
+  { id: 'details', href: './asset-details.html#/item/btc', label: 'Asset Details', key: 'nav.details' },
   { id: 'profile', href: './profile.html', label: 'Profile', key: 'nav.profile' },
 ]; -%>
 <a href="#main-content" class="skip-link" data-i18n="a11y.skipToContent">Skip to main content</a>
@@ -37,7 +36,7 @@
   </nav>
 
   <div class="header__actions">
-    <button type="button" class="btn btn--primary header__add-btn" data-i18n="btn.addTransaction">
+    <button type="button" class="btn btn--primary header__add-btn" data-open-transaction aria-haspopup="dialog" data-i18n="btn.addTransaction">
       + Add Transaction
     </button>
     <a href="./profile.html" class="header__avatar" aria-label="User profile: Denys Mokhyr" data-i18n-aria-label="header.profileLink">

@@ -12,79 +12,93 @@
   <body class="page page--assets">
     <%- include('src/partials/header.ejs', { page: 'assets' }) %>
 
-    <main class="main" id="main-content">
-      <h1 class="main__title" data-i18n="assets.title">All Crypto Assets</h1>
+    <main class="main" id="main-content" tabindex="-1">
+      <section class="assets-view" data-view="list" aria-labelledby="assets-title">
+        <h1 id="assets-title" class="main__title" tabindex="-1" data-list-title data-i18n="assets.title">All Crypto Assets</h1>
 
-      <section class="assets-toolbar" aria-label="Search and filters" data-i18n-aria-label="assets.toolbarLabel">
-        <form class="search-form" role="search" action="./assets.html" method="get">
-          <label for="asset-search" class="search-form__label visually-hidden" data-i18n="assets.searchLabel">Search assets</label>
-          <input
-            type="search"
-            id="asset-search"
-            name="q"
-            class="search-form__input"
-            placeholder="Search by coin name or symbol..."
-            data-i18n-placeholder="assets.searchPlaceholder"
-            autocomplete="off"
-          />
-          <button type="submit" class="search-form__submit visually-hidden" data-i18n="btn.search">Search</button>
-        </form>
+        <section class="assets-toolbar" aria-label="Search, filters and sorting">
+          <form class="search-form" role="search" data-list-search>
+            <label for="asset-search" class="search-form__label visually-hidden">Search assets</label>
+            <input
+              type="search"
+              id="asset-search"
+              name="q"
+              class="search-form__input"
+              placeholder="Search by coin name or symbol..."
+              maxlength="40"
+              autocomplete="off"
+            />
+            <button type="submit" class="search-form__submit visually-hidden">Search</button>
+          </form>
 
-        <div class="filter-group" role="group" aria-label="Filter by category" data-i18n-aria-label="assets.filterLabel">
-          <button type="button" class="filter-group__btn filter-group__btn--active" aria-pressed="true" data-filter="all" data-i18n="filter.all">All</button>
-          <button type="button" class="filter-group__btn" aria-pressed="false" data-filter="layer-1" data-i18n="filter.layer1">Layer 1</button>
-          <button type="button" class="filter-group__btn" aria-pressed="false" data-filter="defi" data-i18n="filter.defi">DeFi</button>
-          <button type="button" class="filter-group__btn" aria-pressed="false" data-filter="nft" data-i18n="filter.nft">NFT / Metaverse</button>
+          <div class="filter-group" role="group" aria-label="Filter by category">
+            <button type="button" class="filter-group__btn filter-group__btn--active" aria-pressed="true" data-filter="all">All</button>
+            <button type="button" class="filter-group__btn" aria-pressed="false" data-filter="layer-1">Layer 1</button>
+            <button type="button" class="filter-group__btn" aria-pressed="false" data-filter="defi">DeFi</button>
+            <button type="button" class="filter-group__btn" aria-pressed="false" data-filter="nft">NFT / Metaverse</button>
+          </div>
+
+          <div class="assets-toolbar__selects">
+            <div class="select-field">
+              <label for="trend-filter" class="select-field__label">Show</label>
+              <select id="trend-filter" class="form__select select-field__select" data-list-trend>
+                <option value="all">All coins</option>
+                <option value="gainers">Gainers (24h)</option>
+                <option value="losers">Losers (24h)</option>
+              </select>
+            </div>
+            <div class="select-field">
+              <label for="sort-by" class="select-field__label">Sort by</label>
+              <select id="sort-by" class="form__select select-field__select" data-list-sort>
+                <option value="marketCap:desc">Market cap: high to low</option>
+                <option value="marketCap:asc">Market cap: low to high</option>
+                <option value="price:desc">Price: high to low</option>
+                <option value="price:asc">Price: low to high</option>
+                <option value="change24h:desc">24h change: best first</option>
+                <option value="change24h:asc">24h change: worst first</option>
+                <option value="volume24h:desc">24h volume: high to low</option>
+                <option value="name:asc">Name: A to Z</option>
+                <option value="name:desc">Name: Z to A</option>
+              </select>
+            </div>
+          </div>
+        </section>
+
+        <div class="assets-summary">
+          <p class="assets-summary__text" data-list-summary aria-live="polite"></p>
+          <button type="button" class="btn btn--ghost btn--small" data-list-reset hidden>Reset filters</button>
         </div>
+
+        <section class="assets-market" aria-labelledby="assets-table-caption">
+          <table class="assets-table">
+            <caption id="assets-table-caption" class="assets-table__caption visually-hidden">
+              Cryptocurrency market assets
+            </caption>
+
+            <thead class="assets-table__head">
+              <tr>
+                <th scope="col" class="assets-table__th">#</th>
+                <th scope="col" class="assets-table__th" data-sort-field="name">Asset</th>
+                <th scope="col" class="assets-table__th" data-sort-field="price">Price</th>
+                <th scope="col" class="assets-table__th" data-sort-field="change24h">24h Change</th>
+                <th scope="col" class="assets-table__th" data-sort-field="volume24h">24h Volume</th>
+                <th scope="col" class="assets-table__th" data-sort-field="marketCap">Market Cap</th>
+                <th scope="col" class="assets-table__th">Watch</th>
+              </tr>
+            </thead>
+
+            <tbody class="assets-table__body" data-list-body></tbody>
+          </table>
+          <div data-list-status hidden></div>
+        </section>
+
+        <nav data-list-pagination hidden></nav>
       </section>
 
-      <section class="assets-market" aria-labelledby="assets-table-caption">
-        <table class="assets-table">
-          <caption id="assets-table-caption" class="assets-table__caption visually-hidden" data-i18n="assets.tableCaption">
-            Cryptocurrency market assets
-          </caption>
-
-          <thead class="assets-table__head">
-            <tr>
-              <th scope="col" class="assets-table__th">#</th>
-              <th scope="col" class="assets-table__th" data-i18n="table.asset">Asset</th>
-              <th scope="col" class="assets-table__th" data-i18n="table.price">Price</th>
-              <th scope="col" class="assets-table__th" data-i18n="table.change24h">24h Change</th>
-              <th scope="col" class="assets-table__th" data-i18n="table.volume24h">24h Volume</th>
-              <th scope="col" class="assets-table__th" data-i18n="table.marketCap">Market Cap</th>
-              <th scope="col" class="assets-table__th" data-i18n="table.action">Action</th>
-            </tr>
-          </thead>
-
-          <tbody class="assets-table__body">
-            <% coins.forEach((coin) => { %>
-            <tr class="assets-table__row" data-category="<%= coin.category %>">
-              <td class="assets-table__td"><%= coin.rank %></td>
-              <th scope="row" class="assets-table__td assets-table__asset">
-                <%- include('src/partials/coin-logo.ejs', { coin, size: 32, cls: 'assets-table__logo' }) %>
-                <a href="./asset-details.html?coin=<%= coin.id %>" class="assets-table__link"><%= coin.name %> (<%= coin.symbol %>)</a>
-              </th>
-              <td class="assets-table__td"><data value="<%= coin.priceValue %>">$<%= coin.price %></data></td>
-              <td class="assets-table__td assets-table__change assets-table__change--<%= coin.trend %>"><%= coin.change %></td>
-              <td class="assets-table__td"><%= coin.volume %></td>
-              <td class="assets-table__td"><%= coin.marketCap %></td>
-              <td class="assets-table__td">
-                <button
-                  type="button"
-                  class="btn btn--primary btn--small"
-                  aria-label="Trade <%= coin.name %>"
-                  data-i18n="btn.trade"
-                  data-i18n-aria-label="btn.tradeCoin"
-                  data-i18n-params='{"coin": "<%= coin.name %>"}'
-                >Trade</button>
-              </td>
-            </tr>
-            <% }) %>
-          </tbody>
-        </table>
-      </section>
+      <section class="asset-view" data-view="item" aria-label="Asset details" hidden></section>
     </main>
 
     <%- include('src/partials/footer.ejs') %>
+    <%- include('src/partials/transaction-dialog.ejs') %>
   </body>
 </html>

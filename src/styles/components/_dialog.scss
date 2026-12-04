@@ -1,0 +1,60 @@
+@use "../abstracts" as *;
+
+.dialog {
+  width: min(100% - #{space(5)}, #{rem(640)});
+  max-height: calc(100dvh - #{space(6)});
+  margin: auto;
+  padding: space(5);
+  overflow-y: auto;
+  border: 1px solid color(border);
+  border-radius: radius(lg);
+  background-color: color(surface);
+  color: color(text);
+  box-shadow: shadow(lg);
+
+  &[open] {
+    @include animate(appear);
+  }
+
+  &::backdrop {
+    background-color: rgb(2 6 23 / 0.7);
+    backdrop-filter: blur(2px);
+  }
+
+  @include mq(md) {
+    padding: space(6);
+  }
+
+  &__header {
+    @include flex-between(3);
+    margin-bottom: space(2);
+  }
+
+  &__title {
+    @include text(h2);
+    color: color(heading);
+  }
+
+  &__close {
+    @include reset-button;
+    @include circle(36);
+    @include flex-center;
+    @include transition(background-color);
+    color: color(text-muted);
+    font-size: rem(24);
+    line-height: 1;
+
+    @include hover {
+      background-color: color(surface-alt);
+      color: color(text);
+    }
+
+    @include focus-visible;
+  }
+
+  &__hint {
+    @include text(small);
+    margin-bottom: space(5);
+    color: color(text-muted);
+  }
+}

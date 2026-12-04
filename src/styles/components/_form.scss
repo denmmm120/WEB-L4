@@ -92,3 +92,112 @@ $_icon-chevron: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' wi
     background-position: left space(4) center;
   }
 }
+
+.form {
+  &__field--wide,
+  &__total,
+  &__alert {
+    grid-column: 1 / -1;
+  }
+
+  &__textarea {
+    min-height: rem(72);
+    resize: vertical;
+  }
+
+  &__input[aria-invalid="true"],
+  &__select[aria-invalid="true"] {
+    border-color: color(negative);
+
+    &:focus-visible {
+      box-shadow: 0 0 0 3px translucent(color(negative), 35%);
+    }
+  }
+
+  &__error {
+    @include text(small);
+    color: color(negative);
+
+    &::before {
+      content: "⚠ ";
+    }
+  }
+
+  &__hint {
+    @include text(caption);
+    color: color(text-muted);
+    text-align: end;
+  }
+
+  &__group--inline {
+    gap: space(2);
+  }
+
+  &__total {
+    @include numeric;
+    color: color(text-muted);
+
+    output {
+      color: color(heading);
+      font-weight: weight(semibold);
+    }
+  }
+
+  &__alert {
+    padding: space(3) space(4);
+    border: 1px solid translucent(color(negative), 50%);
+    border-radius: radius(md);
+    background-color: translucent(color(negative), 10%);
+    color: color(negative);
+
+    &[hidden] {
+      display: none;
+    }
+  }
+}
+
+.segmented {
+  @include grid(2, 1);
+  padding: space(1);
+  border: 1px solid color(border);
+  border-radius: radius(md);
+  background-color: color(surface-alt);
+
+  &__input {
+    @include visually-hidden;
+  }
+
+  &__label {
+    @include flex-center;
+    @include text(small);
+    @include transition(background-color, color);
+    min-height: rem(36);
+    border-radius: radius(sm);
+    color: color(text-muted);
+    font-weight: weight(semibold);
+    cursor: pointer;
+  }
+
+  &__input:checked + &__label {
+    background-color: color(primary);
+    color: color(on-primary);
+  }
+
+  &__input:focus-visible + &__label {
+    @include focus-ring;
+  }
+}
+
+.select-field {
+  @include flex($align: center, $gap: 2);
+
+  &__label {
+    @include text(small);
+    color: color(text-muted);
+    white-space: nowrap;
+  }
+
+  &__select {
+    min-height: rem(40);
+  }
+}

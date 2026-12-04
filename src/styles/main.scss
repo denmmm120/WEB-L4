@@ -18,6 +18,12 @@
 @use "components/table";
 @use "components/crypto-card";
 @use "components/transaction-item";
+@use "components/status";
+@use "components/pagination";
+@use "components/watch-toggle";
+@use "components/coin-fallback";
+@use "components/dialog";
+@use "components/toast";
 
 @use "layout/grid";
 @use "layout/header";

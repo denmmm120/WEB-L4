@@ -1,5 +1,5 @@
 export const endpoints = {
-  items: "/test/items",
-  categories: "/test/categories",
-  reviews: "/test/reviews"
+  assets: '/topic1/assets',
+  transactions: '/topic1/transactions',
+  watchlist: '/topic1/watchlist',
 };

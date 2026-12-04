@@ -93,3 +93,22 @@
 .history-list {
   @include reset-list;
 }
+
+.history-item__meta {
+  color: color(text-muted);
+  font-weight: weight(regular);
+}
+
+.history-item__note {
+  @include text(small);
+  @include truncate;
+  color: color(text-muted);
+  font-style: italic;
+}
+
+.activity-item__link {
+  @include hover {
+    color: color(primary);
+    text-decoration: underline;
+  }
+}

@@ -8,6 +8,78 @@ A forkable starter for a 4-lab web course (HTML, SCSS, JS + API).
 
 [API documentation](./api/API_MAP.md)
 
+## ЛР4 — JS-інтерактивність та API (json-server)
+
+Сторінки з ЛР3 тепер беруть дані з локального json-server через axios. У JS немає жодних захардкоджених монет: таблиця, деталі, дашборд і форма будуються з відповідей API власним кодом роботи з DOM (без React, Vue і jQuery, лише `axios` і `dayjs`).
+
+### Як запустити
+
+```bash
+npm install
+npm run dev:vite      # Vite (http://localhost:5173) + json-server (http://localhost:5174)
+```
+
+Окремо:
+
+```bash
+npm run api           # тільки json-server: api/db.json + api/routes.json, затримка 300 мс, щоб було видно стани завантаження
+npm run seed          # перегенерувати api/db.json (26 монет, 12 транзакцій, watchlist), скидає додані транзакції
+```
+
+Адресу API можна змінити змінною `VITE_API_URL` у файлі `.env`. Опис маршрутів і параметрів: [api/API_MAP.md](./api/API_MAP.md).
+
+> **Live-preview:** https://denmmm120.github.io/WEB-L4/ (`npm run deploy`). GitHub Pages віддає тільки статику, тому під час перегляду json-server має працювати локально (`npm run api`). Без нього сторінки показують стан помилки з кнопкою **Try again**.
+
+### Що зроблено
+
+| Вимога | Реалізація |
+|---|---|
+| **Обов'язкова частина** | |
+| Дані з json-server через axios | `src/js/api/http.js`: екземпляр axios і `ApiError` зі зрозумілими повідомленнями (немає зв'язку, 404, 5xx, таймаут). Маршрути `/topic1/assets`, `/topic1/transactions`, `/topic1/watchlist` (`api/routes.json`) |
+| Класова організація | `ItemService` (CRUD + кеш, `X-Total-Count`), `ListView` (рендер колекції, скелетони, порожній стан, помилка), `Paginator`, `StatusView`, `FormValidator`, `HashRouter`, `RequestCache`, `WatchlistStore`, `AssetsListView`, `AssetDetailsView`, `TransactionDialog`, `Toast` |
+| Фільтр, пошук, сортування | Assets: пошук за назвою або тікером (debounce 350 мс, `search_like`), фільтр категорії (All / Layer 1 / DeFi / NFT), фільтр Gainers / Losers (`change24h_gte` / `_lte`), 9 варіантів сортування (`_sort`, `_order`). Усе фільтрується на сервері |
+| Стан в URL | `#/list?q=sol&category=defi&trend=losers&sort=price:desc&page=2`. Посилання можна скопіювати, сторінку можна оновити, працюють кнопки Назад / Вперед. Невідомі значення замінюються дефолтними |
+| Пагінація | кнопки `‹ Prev 1 … 4 5 6 … Next ›` по 8 монет (`_page`, `_limit`), «Showing 9–16 of 26 assets». Якщо сторінки не існує, відкривається остання |
+| Форма з валідацією | **Add Transaction** (модальний `<dialog>`, доступний з будь-якої сторінки): `required`, `min`, `max`, `minlength`, `maxlength`, `pattern`, `step`, а також власні правила (дата не в майбутньому, ліміт суми). Чернетка зберігається в `localStorage`, після сабміту транзакція йде **POST** у json-server. **Profile**: 3 форми з `required`, `pattern` (ім'я, телефон), `min` / `max` / `step` (бюджет, поріг алертів) і `maxlength`. Дані зберігаються в `localStorage`, Cancel повертає збережені значення |
+| **Додаткова частина** | |
+| Кешування запитів | `src/js/core/cache.js`: in-memory `Map`, що дублюється в `localStorage`, TTL 60 с, до 60 записів. Запис через сервіс скидає кеш ресурсу. Якщо дані прийшли з кешу, у підсумку списку з'являється мітка `cached` |
+| Loading / error | скелетони рядків і карток, спінер, `aria-busy`, блок помилки з **Try again**, повідомлення «нічого не знайдено» з кнопкою **Reset filters**, тости (`role="status"`) |
+| Hash-роутер | `src/js/core/router.js` без бібліотек: `#/list`, `#/item/:id`, параметри, `replaceState` для пошуку, fallback. На `assets.html` список і деталі є двома виглядами однієї сторінки, а «Back to all assets» повертає до тих самих фільтрів. `asset-details.html#/item/eth?tf=1M` — окрема сторінка деталей з тим самим view. Таймфрейм графіка (`1D / 1W / 1M / 1Y / All`) теж зберігається в URL |
+| **Бонус** | |
+| Оптимістичне оновлення з відкатом | Зірочка Watchlist у таблиці й на сторінці деталей (`WatchlistStore.toggle`): `aria-pressed` змінюється одразу, потім іде POST / DELETE у json-server. Якщо запит падає, стан повертається назад і з'являється тост «The change was undone». Щоб перевірити, зупиніть `npm run api` і натисніть зірочку |
+
+### Доступність
+
+- Після переходу між виглядами фокус переходить на заголовок. Після закриття діалогу він повертається на кнопку, яка діалог відкрила.
+- Помилка форми виводиться текстом під полем і пов'язана з ним через `aria-describedby`, а поле отримує `aria-invalid`. При сабміті фокус переходить на перше невалідне поле.
+- Стани оголошуються через `role="status"` / `aria-live`. Сортування позначено `aria-sort` на заголовках таблиці, а фільтри, зірочки й таймфрейми мають `aria-pressed`.
+- Skip-link фокусує `<main>` і не ламає хеш роутера. Анімації (спінер, скелетони) враховують `prefers-reduced-motion`.
+
+### Структура JS
+
+```
+src/js/
+  app.js                      # меню, skip-link, діалог транзакції, запуск сторінки за класом body
+  api/http.js, endpoints.js   # axios + ApiError, адреси ресурсів
+  core/
+    router.js                 # HashRouter
+    cache.js                  # RequestCache (memory + localStorage, TTL)
+    FormValidator.js          # Constraint Validation API + власні повідомлення
+    dom.js, format.js         # h()/svg() без innerHTML, форматування чисел і дат (dayjs)
+  services/
+    ItemService.js            # list/get/create/update/remove + кеш
+    WatchlistStore.js         # оптимістичне оновлення з відкатом
+  views/
+    ListView.js, Paginator.js, StatusView.js
+    AssetsListView.js, AssetDetailsView.js, TransactionDialog.js
+  components/coin.js, Toast.js
+  pages/dashboard.js, assets.js, details.js, profile.js
+api/
+  db.json, routes.json, seed.js
+```
+
+---
+
 ## ЛР3 — SCSS, адаптив, архітектура 7-1
 
 **Preview:** https://denmmm120.github.io/WEB_CRYPTO/ (публікується командою `npm run deploy`)
@@ -102,18 +174,7 @@ src/
     themes/
     vendors/
     main.scss
-  js/
-    api/
-      http.js        # axios instance
-      endpoints.js   # REST endpoints
-    core/
-      store.js       # minimal state/pubsub
-      utils.js
-    components/
-      # class-based components (ListView, Paginator, etc.)
-    pages/
-      # controllers per route/page
-    main.js
+  js/            # see "Структура JS" in the ЛР4 section
   index.html
 vite.config.js
 eslint.config.js
