@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Manage your CryptoTrack account: personal information, security, notifications and API keys." />
+    <title data-i18n="meta.profileTitle">CryptoTrack — Account Settings</title>
+    <script>document.documentElement.classList.add('js');</script>
+    <script type="module" crossorigin src="./assets/app-DXjYesH-.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/app-CET6P_0H.css">
+  </head>
+  <body class="page page--profile">
+    <a href="#main-content" class="skip-link" data-i18n="a11y.skipToContent">Skip to main content</a>
+
+<header class="header">
+  <a href="./index.html" class="header__logo" data-i18n="brand.name">CryptoTrack</a>
+
+  <button
+    type="button"
+    class="header__menu-toggle"
+    aria-expanded="false"
+    aria-controls="main-nav"
+    aria-label="Open navigation menu"
+    data-i18n-aria-label="nav.openMenu"
+  >
+    <span class="header__menu-icon" aria-hidden="true"></span>
+  </button>
+
+  <nav class="nav" id="main-nav" aria-label="Main navigation" data-i18n-aria-label="nav.mainLabel">
+    <ul class="nav__list">
+      
+      <li class="nav__item">
+        <a
+          href="./index.html"
+          class="nav__link"
+          
+          data-i18n="nav.dashboard"
+        >Dashboard</a>
+      </li>
+      
+      <li class="nav__item">
+        <a
+          href="./assets.html"
+          class="nav__link"
+          
+          data-i18n="nav.assets"
+        >Assets</a>
+      </li>
+      
+      <li class="nav__item">
+        <a
+          href="./asset-details.html#/item/btc"
+          class="nav__link"
+          
+          data-i18n="nav.details"
+        >Asset Details</a>
+      </li>
+      
+      <li class="nav__item">
+        <a
+          href="./profile.html"
+          class="nav__link nav__link--active"
+          aria-current="page"
+          data-i18n="nav.profile"
+        >Profile</a>
+      </li>
+      
+    </ul>
+  </nav>
+
+  <div class="header__actions">
+    <button type="button" class="btn btn--primary header__add-btn" data-open-transaction aria-haspopup="dialog" data-i18n="btn.addTransaction">
+      + Add Transaction
+    </button>
+    <a href="./profile.html" class="header__avatar" aria-label="User profile: Denys Mokhyr" data-i18n-aria-label="header.profileLink">
+      <picture class="header__avatar-picture">
+        <source type="image/webp" srcset="./images/avatar-48.webp 1x, ./images/avatar-96.webp 2x" />
+        <img
+          class="header__avatar-img"
+          src="./images/avatar-48.png"
+          srcset="./images/avatar-48.png 1x, ./images/avatar-96.png 2x"
+          width="40"
+          height="40"
+          alt=""
+        />
+      </picture>
+    </a>
+  </div>
+</header>
+
+
+    <main class="main" id="main-content" tabindex="-1">
+      <h1 class="main__title" data-i18n="profile.title">Account Settings</h1>
+
+      <div class="profile-layout">
+        <aside class="profile-sidebar" aria-label="User account summary" data-i18n-aria-label="profile.sidebarLabel">
+          <section class="user-card" aria-labelledby="user-card-name">
+            <picture class="user-card__avatar">
+              <source type="image/webp" srcset="./images/avatar-48.webp 1x, ./images/avatar-96.webp 2x" />
+              <img
+                class="user-card__avatar-img"
+                src="./images/avatar-48.png"
+                srcset="./images/avatar-48.png 1x, ./images/avatar-96.png 2x"
+                width="48"
+                height="48"
+                alt="Denys Mokhyr profile picture"
+                data-i18n-alt="profile.avatarAlt"
+              />
+            </picture>
+            <h2 id="user-card-name" class="user-card__name">Denys Mokhyr</h2>
+            <p class="user-card__email">denys.mokhyr@example.com</p>
+            <p class="user-card__badge badge badge--success" data-i18n="profile.verified">Verified</p>
+          </section>
+
+          <nav class="profile-nav" aria-label="Settings sections" data-i18n-aria-label="profile.navLabel">
+            <ul class="profile-nav__list">
+              <li class="profile-nav__item">
+                <a href="#general" class="profile-nav__link profile-nav__link--active" data-i18n="profile.navGeneral">General</a>
+              </li>
+              <li class="profile-nav__item">
+                <a href="#security" class="profile-nav__link" data-i18n="profile.navSecurity">Security &amp; 2FA</a>
+              </li>
+              <li class="profile-nav__item">
+                <a href="#notifications" class="profile-nav__link" data-i18n="profile.navNotifications">Notifications</a>
+              </li>
+              <li class="profile-nav__item">
+                <a href="#api" class="profile-nav__link" data-i18n="profile.navApi">API Keys &amp; Wallets</a>
+              </li>
+            </ul>
+          </nav>
+        </aside>
+
+        <div class="profile-content">
+          <section class="settings-panel" id="general" aria-labelledby="general-title">
+            <h2 id="general-title" class="settings-panel__title" data-i18n="profile.personalInfo">Personal Information</h2>
+            <p class="settings-panel__subtitle" data-i18n="profile.personalInfoHint">
+              Update your personal details and personal profile.
+            </p>
+
+            <form class="form" data-settings-form="Personal" novalidate>
+              <div class="form__field">
+                <label for="full-name" class="form__label" data-i18n="form.fullName">Full Name</label>
+                <input
+                  type="text" id="full-name" name="fullName" class="form__input" value="Denys Mokhyr" autocomplete="name"
+                  required minlength="2" maxlength="50" pattern="[A-Za-z][A-Za-z' \-]*[A-Za-z]"
+                  data-msg-pattern="Use Latin letters, spaces, apostrophes or dashes."
+                />
+              </div>
+
+              <div class="form__field">
+                <label for="user-email" class="form__label" data-i18n="form.email">Email Address</label>
+                <input type="email" id="user-email" name="email" class="form__input" value="denys.mokhyr@example.com" autocomplete="email" required maxlength="80" />
+              </div>
+
+              <div class="form__field">
+                <label for="base-currency" class="form__label" data-i18n="form.baseCurrency">Base Currency</label>
+                <select id="base-currency" name="baseCurrency" class="form__select" required>
+                  <option value="USD" selected>USD ($)</option>
+                  <option value="EUR">EUR (€)</option>
+                  <option value="UAH">UAH (₴)</option>
+                  <option value="BTC">BTC (₿)</option>
+                </select>
+              </div>
+
+              <div class="form__field">
+                <label for="time-zone" class="form__label" data-i18n="form.timeZone">Time Zone</label>
+                <select id="time-zone" name="timeZone" class="form__select" required>
+                  <option value="Europe/London">UTC+0:00 London</option>
+                  <option value="Europe/Berlin">UTC+1:00 Berlin</option>
+                  <option value="Europe/Kyiv" selected>UTC+2:00 Kyiv</option>
+                  <option value="America/New_York">UTC−5:00 New York</option>
+                </select>
+              </div>
+
+              <div class="form__field">
+                <label for="phone" class="form__label">Phone (optional)</label>
+                <input
+                  type="tel" id="phone" name="phone" class="form__input" autocomplete="tel" placeholder="+380 67 123 4567"
+                  maxlength="20" pattern="\+?[0-9 \(\)\-]{7,20}"
+                  data-msg-pattern="Use digits, spaces, brackets or dashes, e.g. +380 67 123 4567."
+                />
+              </div>
+
+              <div class="form__field">
+                <label for="monthly-budget" class="form__label">Monthly investment budget, USD</label>
+                <input
+                  type="number" id="monthly-budget" name="monthlyBudget" class="form__input" value="500"
+                  required min="10" max="1000000" step="10" inputmode="numeric"
+                  data-msg-min="The budget must be at least $10." data-msg-step="Use whole tens of dollars, e.g. 250."
+                />
+              </div>
+
+              <div class="form__actions">
+                <button type="submit" class="btn btn--primary" data-i18n="btn.save">Save Changes</button>
+                <button type="reset" class="btn btn--ghost" data-i18n="btn.cancel">Cancel</button>
+              </div>
+            </form>
+          </section>
+
+          <section class="settings-panel" id="security" aria-labelledby="security-title">
+            <h2 id="security-title" class="settings-panel__title" data-i18n="profile.navSecurity">Security &amp; 2FA</h2>
+            <form class="form" data-settings-form="Security" novalidate>
+              <div class="form__field form__field--checkbox">
+                <input type="checkbox" id="two-factor" name="twoFactor" class="form__checkbox" checked />
+                <label for="two-factor" class="form__label" data-i18n="form.twoFactor">Enable two-factor authentication (2FA)</label>
+              </div>
+              <div class="form__actions">
+                <button type="submit" class="btn btn--primary" data-i18n="btn.save">Save Changes</button>
+              </div>
+            </form>
+          </section>
+
+          <section class="settings-panel" id="notifications" aria-labelledby="notifications-title">
+            <h2 id="notifications-title" class="settings-panel__title" data-i18n="profile.navNotifications">Notifications</h2>
+            <form class="form" data-settings-form="Notification" novalidate>
+              <fieldset class="form__group">
+                <legend class="form__legend" data-i18n="form.emailAlerts">Email alerts</legend>
+                <div class="form__field form__field--checkbox">
+                  <input type="checkbox" id="volatility-alerts" name="volatilityAlerts" class="form__checkbox" checked />
+                  <label for="volatility-alerts" class="form__label" data-i18n="form.volatilityAlerts">Market volatility alerts</label>
+                </div>
+                <div class="form__field form__field--checkbox">
+                  <input type="checkbox" id="weekly-report" name="weeklyReport" class="form__checkbox" />
+                  <label for="weekly-report" class="form__label" data-i18n="form.weeklyReport">Weekly portfolio report</label>
+                </div>
+              </fieldset>
+              <div class="form__field">
+                <label for="alert-threshold" class="form__label">Alert when the price moves by, %</label>
+                <input
+                  type="number" id="alert-threshold" name="alertThreshold" class="form__input" value="5"
+                  required min="1" max="50" step="0.5" inputmode="decimal"
+                />
+              </div>
+              <div class="form__actions">
+                <button type="submit" class="btn btn--primary" data-i18n="btn.save">Save Changes</button>
+              </div>
+            </form>
+          </section>
+
+          <section class="settings-panel" id="api" aria-labelledby="api-title">
+            <h2 id="api-title" class="settings-panel__title" data-i18n="profile.navApi">API Keys &amp; Wallets</h2>
+            <table class="wallets-table">
+              <caption class="wallets-table__caption" data-i18n="profile.walletsCaption">Connected wallets</caption>
+              <thead>
+                <tr>
+                  <th scope="col" class="wallets-table__th" data-i18n="table.wallet">Wallet</th>
+                  <th scope="col" class="wallets-table__th" data-i18n="table.network">Network</th>
+                  <th scope="col" class="wallets-table__th" data-i18n="table.connected">Connected</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row" class="wallets-table__td">MetaMask</th>
+                  <td class="wallets-table__td">Ethereum</td>
+                  <td class="wallets-table__td"><time datetime="2026-08-14">14 Aug 2026</time></td>
+                </tr>
+                <tr>
+                  <th scope="row" class="wallets-table__td">Phantom</th>
+                  <td class="wallets-table__td">Solana</td>
+                  <td class="wallets-table__td"><time datetime="2026-09-02">2 Sep 2026</time></td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <footer class="footer">
+  <div class="footer__container">
+    <p class="footer__copy">
+      <small>&copy; <time datetime="2026">2026</time> <span data-i18n="footer.copyright">CryptoTrack. All rights reserved.</span></small>
+    </p>
+
+    <ul class="footer__links">
+      <li class="footer__item">
+        <details class="footer__legal">
+          <summary class="footer__link" data-i18n="footer.privacy">Privacy Policy</summary>
+          <p class="footer__legal-text" data-i18n="footer.privacyText">
+            CryptoTrack is a demo portfolio tracker. Your data is stored locally and is never shared with third parties.
+          </p>
+        </details>
+      </li>
+      <li class="footer__item">
+        <details class="footer__legal">
+          <summary class="footer__link" data-i18n="footer.terms">Terms of Service</summary>
+          <p class="footer__legal-text" data-i18n="footer.termsText">
+            Prices are for demonstration only and are not financial advice. No real trades are executed.
+          </p>
+        </details>
+      </li>
+      <li class="footer__item">
+        <a href="mailto:support@cryptotrack.example" class="footer__link" data-i18n="footer.support">Support</a>
+      </li>
+    </ul>
+  </div>
+</footer>
+
+    <dialog class="dialog" id="transaction-dialog" aria-labelledby="transaction-dialog-title" aria-describedby="transaction-dialog-hint">
+  <div class="dialog__header">
+    <h2 id="transaction-dialog-title" class="dialog__title">Add Transaction</h2>
+    <button type="button" class="dialog__close" data-dialog-close aria-label="Close dialog">
+      <span aria-hidden="true">×</span>
+    </button>
+  </div>
+  <p id="transaction-dialog-hint" class="dialog__hint">Fields marked with * are required. Your draft is saved in this browser until you submit it.</p>
+
+  <form class="form form--dialog" id="transaction-form" method="post" action="#">
+    <div class="form__field">
+      <label for="tx-asset" class="form__label">Asset *</label>
+      <select id="tx-asset" name="assetId" class="form__select" required data-msg-required="Choose an asset.">
+        <option value="">Loading assets…</option>
+      </select>
+    </div>
+
+    <fieldset class="form__group form__group--inline">
+      <legend class="form__label">Type *</legend>
+      <div class="segmented">
+        <input type="radio" id="tx-type-buy" name="type" value="buy" class="segmented__input" required checked />
+        <label for="tx-type-buy" class="segmented__label">Buy</label>
+        <input type="radio" id="tx-type-sell" name="type" value="sell" class="segmented__input" />
+        <label for="tx-type-sell" class="segmented__label">Sell</label>
+      </div>
+    </fieldset>
+
+    <div class="form__field">
+      <label for="tx-amount" class="form__label">Amount *</label>
+      <input
+        type="number" id="tx-amount" name="amount" class="form__input" inputmode="decimal"
+        required min="0.00000001" max="1000000000" step="any" placeholder="0.05"
+        data-msg-min="Amount must be greater than 0."
+      />
+    </div>
+
+    <div class="form__field">
+      <label for="tx-price" class="form__label">Price per coin, USD *</label>
+      <input
+        type="number" id="tx-price" name="price" class="form__input" inputmode="decimal"
+        required min="0.00001" step="any" placeholder="64250.00"
+        data-msg-min="Price must be greater than 0."
+      />
+    </div>
+
+    <div class="form__field">
+      <label for="tx-date" class="form__label">Date and time *</label>
+      <input type="datetime-local" id="tx-date" name="date" class="form__input" required data-msg-max="The date can't be in the future." />
+    </div>
+
+    <div class="form__field">
+      <label for="tx-wallet" class="form__label">Exchange or wallet *</label>
+      <input
+        type="text" id="tx-wallet" name="wallet" class="form__input" list="tx-wallets"
+        required minlength="2" maxlength="30" pattern="[A-Za-z0-9][A-Za-z0-9 .\-]*" placeholder="Binance"
+        autocomplete="off" data-msg-pattern="Use Latin letters, digits, spaces, dots or dashes."
+      />
+      <datalist id="tx-wallets">
+        <option value="Binance"></option>
+        <option value="Coinbase"></option>
+        <option value="Kraken"></option>
+        <option value="MetaMask"></option>
+        <option value="Phantom"></option>
+      </datalist>
+    </div>
+
+    <div class="form__field form__field--wide">
+      <label for="tx-note" class="form__label">Note (optional)</label>
+      <textarea id="tx-note" name="note" class="form__input form__textarea" rows="2" maxlength="140" placeholder="Why did you make this trade?" aria-describedby="tx-note-counter"></textarea>
+      <p class="form__hint" id="tx-note-counter">0 / 140</p>
+    </div>
+
+    <p class="form__total form__field--wide" aria-live="polite">Total: <output name="total" for="tx-amount tx-price">$0.00</output></p>
+    <p class="form__alert form__field--wide" role="alert" data-form-alert hidden></p>
+
+    <div class="form__actions">
+      <button type="submit" class="btn btn--primary" data-submit>Save Transaction</button>
+      <button type="button" class="btn btn--ghost" data-dialog-close>Cancel</button>
+    </div>
+  </form>
+</dialog>
+
+  </body>
+</html>

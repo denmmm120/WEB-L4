@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="All crypto assets tracked by CryptoTrack: prices, 24h change, volume and market cap." />
+    <title data-i18n="meta.assetsTitle">CryptoTrack — Assets</title>
+    <script>document.documentElement.classList.add('js');</script>
+    <script type="module" crossorigin src="./assets/app-DXjYesH-.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/app-CET6P_0H.css">
+  </head>
+  <body class="page page--assets">
+    <a href="#main-content" class="skip-link" data-i18n="a11y.skipToContent">Skip to main content</a>
+
+<header class="header">
+  <a href="./index.html" class="header__logo" data-i18n="brand.name">CryptoTrack</a>
+
+  <button
+    type="button"
+    class="header__menu-toggle"
+    aria-expanded="false"
+    aria-controls="main-nav"
+    aria-label="Open navigation menu"
+    data-i18n-aria-label="nav.openMenu"
+  >
+    <span class="header__menu-icon" aria-hidden="true"></span>
+  </button>
+
+  <nav class="nav" id="main-nav" aria-label="Main navigation" data-i18n-aria-label="nav.mainLabel">
+    <ul class="nav__list">
+      
+      <li class="nav__item">
+        <a
+          href="./index.html"
+          class="nav__link"
+          
+          data-i18n="nav.dashboard"
+        >Dashboard</a>
+      </li>
+      
+      <li class="nav__item">
+        <a
+          href="./assets.html"
+          class="nav__link nav__link--active"
+          aria-current="page"
+          data-i18n="nav.assets"
+        >Assets</a>
+      </li>
+      
+      <li class="nav__item">
+        <a
+          href="./asset-details.html#/item/btc"
+          class="nav__link"
+          
+          data-i18n="nav.details"
+        >Asset Details</a>
+      </li>
+      
+      <li class="nav__item">
+        <a
+          href="./profile.html"
+          class="nav__link"
+          
+          data-i18n="nav.profile"
+        >Profile</a>
+      </li>
+      
+    </ul>
+  </nav>
+
+  <div class="header__actions">
+    <button type="button" class="btn btn--primary header__add-btn" data-open-transaction aria-haspopup="dialog" data-i18n="btn.addTransaction">
+      + Add Transaction
+    </button>
+    <a href="./profile.html" class="header__avatar" aria-label="User profile: Denys Mokhyr" data-i18n-aria-label="header.profileLink">
+      <picture class="header__avatar-picture">
+        <source type="image/webp" srcset="./images/avatar-48.webp 1x, ./images/avatar-96.webp 2x" />
+        <img
+          class="header__avatar-img"
+          src="./images/avatar-48.png"
+          srcset="./images/avatar-48.png 1x, ./images/avatar-96.png 2x"
+          width="40"
+          height="40"
+          alt=""
+        />
+      </picture>
+    </a>
+  </div>
+</header>
+
+
+    <main class="main" id="main-content" tabindex="-1">
+      <section class="assets-view" data-view="list" aria-labelledby="assets-title">
+        <h1 id="assets-title" class="main__title" tabindex="-1" data-list-title data-i18n="assets.title">All Crypto Assets</h1>
+
+        <section class="assets-toolbar" aria-label="Search, filters and sorting">
+          <form class="search-form" role="search" data-list-search>
+            <label for="asset-search" class="search-form__label visually-hidden">Search assets</label>
+            <input
+              type="search"
+              id="asset-search"
+              name="q"
+              class="search-form__input"
+              placeholder="Search by coin name or symbol..."
+              maxlength="40"
+              autocomplete="off"
+            />
+            <button type="submit" class="search-form__submit visually-hidden">Search</button>
+          </form>
+
+          <div class="filter-group" role="group" aria-label="Filter by category">
+            <button type="button" class="filter-group__btn filter-group__btn--active" aria-pressed="true" data-filter="all">All</button>
+            <button type="button" class="filter-group__btn" aria-pressed="false" data-filter="layer-1">Layer 1</button>
+            <button type="button" class="filter-group__btn" aria-pressed="false" data-filter="defi">DeFi</button>
+            <button type="button" class="filter-group__btn" aria-pressed="false" data-filter="nft">NFT / Metaverse</button>
+          </div>
+
+          <div class="assets-toolbar__selects">
+            <div class="select-field">
+              <label for="trend-filter" class="select-field__label">Show</label>
+              <select id="trend-filter" class="form__select select-field__select" data-list-trend>
+                <option value="all">All coins</option>
+                <option value="gainers">Gainers (24h)</option>
+                <option value="losers">Losers (24h)</option>
+              </select>
+            </div>
+            <div class="select-field">
+              <label for="sort-by" class="select-field__label">Sort by</label>
+              <select id="sort-by" class="form__select select-field__select" data-list-sort>
+                <option value="marketCap:desc">Market cap: high to low</option>
+                <option value="marketCap:asc">Market cap: low to high</option>
+                <option value="price:desc">Price: high to low</option>
+                <option value="price:asc">Price: low to high</option>
+                <option value="change24h:desc">24h change: best first</option>
+                <option value="change24h:asc">24h change: worst first</option>
+                <option value="volume24h:desc">24h volume: high to low</option>
+                <option value="name:asc">Name: A to Z</option>
+                <option value="name:desc">Name: Z to A</option>
+              </select>
+            </div>
+          </div>
+        </section>
+
+        <div class="assets-summary">
+          <p class="assets-summary__text" data-list-summary aria-live="polite"></p>
+          <button type="button" class="btn btn--ghost btn--small" data-list-reset hidden>Reset filters</button>
+        </div>
+
+        <section class="assets-market" aria-labelledby="assets-table-caption">
+          <table class="assets-table">
+            <caption id="assets-table-caption" class="assets-table__caption visually-hidden">
+              Cryptocurrency market assets
+            </caption>
+
+            <thead class="assets-table__head">
+              <tr>
+                <th scope="col" class="assets-table__th">#</th>
+                <th scope="col" class="assets-table__th" data-sort-field="name">Asset</th>
+                <th scope="col" class="assets-table__th" data-sort-field="price">Price</th>
+                <th scope="col" class="assets-table__th" data-sort-field="change24h">24h Change</th>
+                <th scope="col" class="assets-table__th" data-sort-field="volume24h">24h Volume</th>
+                <th scope="col" class="assets-table__th" data-sort-field="marketCap">Market Cap</th>
+                <th scope="col" class="assets-table__th">Watch</th>
+              </tr>
+            </thead>
+
+            <tbody class="assets-table__body" data-list-body></tbody>
+          </table>
+          <div data-list-status hidden></div>
+        </section>
+
+        <nav data-list-pagination hidden></nav>
+      </section>
+
+      <section class="asset-view" data-view="item" aria-label="Asset details" hidden></section>
+    </main>
+
+    <footer class="footer">
+  <div class="footer__container">
+    <p class="footer__copy">
+      <small>&copy; <time datetime="2026">2026</time> <span data-i18n="footer.copyright">CryptoTrack. All rights reserved.</span></small>
+    </p>
+
+    <ul class="footer__links">
+      <li class="footer__item">
+        <details class="footer__legal">
+          <summary class="footer__link" data-i18n="footer.privacy">Privacy Policy</summary>
+          <p class="footer__legal-text" data-i18n="footer.privacyText">
+            CryptoTrack is a demo portfolio tracker. Your data is stored locally and is never shared with third parties.
+          </p>
+        </details>
+      </li>
+      <li class="footer__item">
+        <details class="footer__legal">
+          <summary class="footer__link" data-i18n="footer.terms">Terms of Service</summary>
+          <p class="footer__legal-text" data-i18n="footer.termsText">
+            Prices are for demonstration only and are not financial advice. No real trades are executed.
+          </p>
+        </details>
+      </li>
+      <li class="footer__item">
+        <a href="mailto:support@cryptotrack.example" class="footer__link" data-i18n="footer.support">Support</a>
+      </li>
+    </ul>
+  </div>
+</footer>
+
+    <dialog class="dialog" id="transaction-dialog" aria-labelledby="transaction-dialog-title" aria-describedby="transaction-dialog-hint">
+  <div class="dialog__header">
+    <h2 id="transaction-dialog-title" class="dialog__title">Add Transaction</h2>
+    <button type="button" class="dialog__close" data-dialog-close aria-label="Close dialog">
+      <span aria-hidden="true">×</span>
+    </button>
+  </div>
+  <p id="transaction-dialog-hint" class="dialog__hint">Fields marked with * are required. Your draft is saved in this browser until you submit it.</p>
+
+  <form class="form form--dialog" id="transaction-form" method="post" action="#">
+    <div class="form__field">
+      <label for="tx-asset" class="form__label">Asset *</label>
+      <select id="tx-asset" name="assetId" class="form__select" required data-msg-required="Choose an asset.">
+        <option value="">Loading assets…</option>
+      </select>
+    </div>
+
+    <fieldset class="form__group form__group--inline">
+      <legend class="form__label">Type *</legend>
+      <div class="segmented">
+        <input type="radio" id="tx-type-buy" name="type" value="buy" class="segmented__input" required checked />
+        <label for="tx-type-buy" class="segmented__label">Buy</label>
+        <input type="radio" id="tx-type-sell" name="type" value="sell" class="segmented__input" />
+        <label for="tx-type-sell" class="segmented__label">Sell</label>
+      </div>
+    </fieldset>
+
+    <div class="form__field">
+      <label for="tx-amount" class="form__label">Amount *</label>
+      <input
+        type="number" id="tx-amount" name="amount" class="form__input" inputmode="decimal"
+        required min="0.00000001" max="1000000000" step="any" placeholder="0.05"
+        data-msg-min="Amount must be greater than 0."
+      />
+    </div>
+
+    <div class="form__field">
+      <label for="tx-price" class="form__label">Price per coin, USD *</label>
+      <input
+        type="number" id="tx-price" name="price" class="form__input" inputmode="decimal"
+        required min="0.00001" step="any" placeholder="64250.00"
+        data-msg-min="Price must be greater than 0."
+      />
+    </div>
+
+    <div class="form__field">
+      <label for="tx-date" class="form__label">Date and time *</label>
+      <input type="datetime-local" id="tx-date" name="date" class="form__input" required data-msg-max="The date can't be in the future." />
+    </div>
+
+    <div class="form__field">
+      <label for="tx-wallet" class="form__label">Exchange or wallet *</label>
+      <input
+        type="text" id="tx-wallet" name="wallet" class="form__input" list="tx-wallets"
+        required minlength="2" maxlength="30" pattern="[A-Za-z0-9][A-Za-z0-9 .\-]*" placeholder="Binance"
+        autocomplete="off" data-msg-pattern="Use Latin letters, digits, spaces, dots or dashes."
+      />
+      <datalist id="tx-wallets">
+        <option value="Binance"></option>
+        <option value="Coinbase"></option>
+        <option value="Kraken"></option>
+        <option value="MetaMask"></option>
+        <option value="Phantom"></option>
+      </datalist>
+    </div>
+
+    <div class="form__field form__field--wide">
+      <label for="tx-note" class="form__label">Note (optional)</label>
+      <textarea id="tx-note" name="note" class="form__input form__textarea" rows="2" maxlength="140" placeholder="Why did you make this trade?" aria-describedby="tx-note-counter"></textarea>
+      <p class="form__hint" id="tx-note-counter">0 / 140</p>
+    </div>
+
+    <p class="form__total form__field--wide" aria-live="polite">Total: <output name="total" for="tx-amount tx-price">$0.00</output></p>
+    <p class="form__alert form__field--wide" role="alert" data-form-alert hidden></p>
+
+    <div class="form__actions">
+      <button type="submit" class="btn btn--primary" data-submit>Save Transaction</button>
+      <button type="button" class="btn btn--ghost" data-dialog-close>Cancel</button>
+    </div>
+  </form>
+</dialog>
+
+  </body>
+</html>

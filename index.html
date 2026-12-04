@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="CryptoTrack dashboard: portfolio balance, market watchlist and recent activity." />
+    <title data-i18n="meta.dashboardTitle">CryptoTrack — Dashboard</title>
+    <script>document.documentElement.classList.add('js');</script>
+    <script type="module" crossorigin src="./assets/app-DXjYesH-.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/app-CET6P_0H.css">
+  </head>
+  <body class="page page--dashboard">
+    <a href="#main-content" class="skip-link" data-i18n="a11y.skipToContent">Skip to main content</a>
+
+<header class="header">
+  <a href="./index.html" class="header__logo" data-i18n="brand.name">CryptoTrack</a>
+
+  <button
+    type="button"
+    class="header__menu-toggle"
+    aria-expanded="false"
+    aria-controls="main-nav"
+    aria-label="Open navigation menu"
+    data-i18n-aria-label="nav.openMenu"
+  >
+    <span class="header__menu-icon" aria-hidden="true"></span>
+  </button>
+
+  <nav class="nav" id="main-nav" aria-label="Main navigation" data-i18n-aria-label="nav.mainLabel">
+    <ul class="nav__list">
+      
+      <li class="nav__item">
+        <a
+          href="./index.html"
+          class="nav__link nav__link--active"
+          aria-current="page"
+          data-i18n="nav.dashboard"
+        >Dashboard</a>
+      </li>
+      
+      <li class="nav__item">
+        <a
+          href="./assets.html"
+          class="nav__link"
+          
+          data-i18n="nav.assets"
+        >Assets</a>
+      </li>
+      
+      <li class="nav__item">
+        <a
+          href="./asset-details.html#/item/btc"
+          class="nav__link"
+          
+          data-i18n="nav.details"
+        >Asset Details</a>
+      </li>
+      
+      <li class="nav__item">
+        <a
+          href="./profile.html"
+          class="nav__link"
+          
+          data-i18n="nav.profile"
+        >Profile</a>
+      </li>
+      
+    </ul>
+  </nav>
+
+  <div class="header__actions">
+    <button type="button" class="btn btn--primary header__add-btn" data-open-transaction aria-haspopup="dialog" data-i18n="btn.addTransaction">
+      + Add Transaction
+    </button>
+    <a href="./profile.html" class="header__avatar" aria-label="User profile: Denys Mokhyr" data-i18n-aria-label="header.profileLink">
+      <picture class="header__avatar-picture">
+        <source type="image/webp" srcset="./images/avatar-48.webp 1x, ./images/avatar-96.webp 2x" />
+        <img
+          class="header__avatar-img"
+          src="./images/avatar-48.png"
+          srcset="./images/avatar-48.png 1x, ./images/avatar-96.png 2x"
+          width="40"
+          height="40"
+          alt=""
+        />
+      </picture>
+    </a>
+  </div>
+</header>
+
+
+    <main class="main main--dashboard" id="main-content" tabindex="-1">
+      <h1 class="main__title visually-hidden" data-i18n="dashboard.title">Dashboard</h1>
+
+      <section class="portfolio-summary" aria-labelledby="portfolio-heading">
+        <h2 id="portfolio-heading" class="portfolio-summary__label" data-i18n="dashboard.totalBalance">Total Portfolio Balance</h2>
+        <p class="portfolio-summary__amount"><data value="0" data-portfolio-total>—</data></p>
+        <p class="portfolio-summary__change" data-portfolio-change><span></span><span class="portfolio-summary__period" data-i18n="dashboard.past24h">Past 24h</span></p>
+        <div class="portfolio-summary__status" data-portfolio-status hidden></div>
+
+        <div class="portfolio-summary__actions">
+          <button type="button" class="btn btn--accent" data-open-transaction aria-haspopup="dialog">Add Transaction</button>
+          <a href="./assets.html#/list" class="btn btn--outline">Browse Assets</a>
+        </div>
+      </section>
+
+      <section class="watchlist" aria-labelledby="watchlist-heading">
+        <h2 id="watchlist-heading" class="section-title" data-i18n="dashboard.watchlist">Market Watchlist</h2>
+        <div class="watchlist__grid" data-watchlist-grid></div>
+        <div data-watchlist-status hidden></div>
+      </section>
+
+      <section class="activity" aria-labelledby="activity-heading">
+        <h2 id="activity-heading" class="section-title" data-i18n="dashboard.recentActivity">Recent Activity</h2>
+        <ul class="activity__list" data-activity-list></ul>
+        <div data-activity-status hidden></div>
+      </section>
+    </main>
+
+    <footer class="footer">
+  <div class="footer__container">
+    <p class="footer__copy">
+      <small>&copy; <time datetime="2026">2026</time> <span data-i18n="footer.copyright">CryptoTrack. All rights reserved.</span></small>
+    </p>
+
+    <ul class="footer__links">
+      <li class="footer__item">
+        <details class="footer__legal">
+          <summary class="footer__link" data-i18n="footer.privacy">Privacy Policy</summary>
+          <p class="footer__legal-text" data-i18n="footer.privacyText">
+            CryptoTrack is a demo portfolio tracker. Your data is stored locally and is never shared with third parties.
+          </p>
+        </details>
+      </li>
+      <li class="footer__item">
+        <details class="footer__legal">
+          <summary class="footer__link" data-i18n="footer.terms">Terms of Service</summary>
+          <p class="footer__legal-text" data-i18n="footer.termsText">
+            Prices are for demonstration only and are not financial advice. No real trades are executed.
+          </p>
+        </details>
+      </li>
+      <li class="footer__item">
+        <a href="mailto:support@cryptotrack.example" class="footer__link" data-i18n="footer.support">Support</a>
+      </li>
+    </ul>
+  </div>
+</footer>
+
+    <dialog class="dialog" id="transaction-dialog" aria-labelledby="transaction-dialog-title" aria-describedby="transaction-dialog-hint">
+  <div class="dialog__header">
+    <h2 id="transaction-dialog-title" class="dialog__title">Add Transaction</h2>
+    <button type="button" class="dialog__close" data-dialog-close aria-label="Close dialog">
+      <span aria-hidden="true">×</span>
+    </button>
+  </div>
+  <p id="transaction-dialog-hint" class="dialog__hint">Fields marked with * are required. Your draft is saved in this browser until you submit it.</p>
+
+  <form class="form form--dialog" id="transaction-form" method="post" action="#">
+    <div class="form__field">
+      <label for="tx-asset" class="form__label">Asset *</label>
+      <select id="tx-asset" name="assetId" class="form__select" required data-msg-required="Choose an asset.">
+        <option value="">Loading assets…</option>
+      </select>
+    </div>
+
+    <fieldset class="form__group form__group--inline">
+      <legend class="form__label">Type *</legend>
+      <div class="segmented">
+        <input type="radio" id="tx-type-buy" name="type" value="buy" class="segmented__input" required checked />
+        <label for="tx-type-buy" class="segmented__label">Buy</label>
+        <input type="radio" id="tx-type-sell" name="type" value="sell" class="segmented__input" />
+        <label for="tx-type-sell" class="segmented__label">Sell</label>
+      </div>
+    </fieldset>
+
+    <div class="form__field">
+      <label for="tx-amount" class="form__label">Amount *</label>
+      <input
+        type="number" id="tx-amount" name="amount" class="form__input" inputmode="decimal"
+        required min="0.00000001" max="1000000000" step="any" placeholder="0.05"
+        data-msg-min="Amount must be greater than 0."
+      />
+    </div>
+
+    <div class="form__field">
+      <label for="tx-price" class="form__label">Price per coin, USD *</label>
+      <input
+        type="number" id="tx-price" name="price" class="form__input" inputmode="decimal"
+        required min="0.00001" step="any" placeholder="64250.00"
+        data-msg-min="Price must be greater than 0."
+      />
+    </div>
+
+    <div class="form__field">
+      <label for="tx-date" class="form__label">Date and time *</label>
+      <input type="datetime-local" id="tx-date" name="date" class="form__input" required data-msg-max="The date can't be in the future." />
+    </div>
+
+    <div class="form__field">
+      <label for="tx-wallet" class="form__label">Exchange or wallet *</label>
+      <input
+        type="text" id="tx-wallet" name="wallet" class="form__input" list="tx-wallets"
+        required minlength="2" maxlength="30" pattern="[A-Za-z0-9][A-Za-z0-9 .\-]*" placeholder="Binance"
+        autocomplete="off" data-msg-pattern="Use Latin letters, digits, spaces, dots or dashes."
+      />
+      <datalist id="tx-wallets">
+        <option value="Binance"></option>
+        <option value="Coinbase"></option>
+        <option value="Kraken"></option>
+        <option value="MetaMask"></option>
+        <option value="Phantom"></option>
+      </datalist>
+    </div>
+
+    <div class="form__field form__field--wide">
+      <label for="tx-note" class="form__label">Note (optional)</label>
+      <textarea id="tx-note" name="note" class="form__input form__textarea" rows="2" maxlength="140" placeholder="Why did you make this trade?" aria-describedby="tx-note-counter"></textarea>
+      <p class="form__hint" id="tx-note-counter">0 / 140</p>
+    </div>
+
+    <p class="form__total form__field--wide" aria-live="polite">Total: <output name="total" for="tx-amount tx-price">$0.00</output></p>
+    <p class="form__alert form__field--wide" role="alert" data-form-alert hidden></p>
+
+    <div class="form__actions">
+      <button type="submit" class="btn btn--primary" data-submit>Save Transaction</button>
+      <button type="button" class="btn btn--ghost" data-dialog-close>Cancel</button>
+    </div>
+  </form>
+</dialog>
+
+  </body>
+</html>
