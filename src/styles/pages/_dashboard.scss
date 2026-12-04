@@ -1,0 +1,101 @@
+@use "../abstracts" as *;
+
+.main--dashboard {
+  display: grid;
+  grid-template-areas:
+    "summary"
+    "watchlist"
+    "activity";
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: space(6);
+
+  @include mq(lg) {
+    grid-template-areas:
+      "summary   summary"
+      "watchlist activity";
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    align-items: start;
+  }
+}
+
+.portfolio-summary {
+  @extend %surface;
+  @include animate(slide-up);
+  display: grid;
+  grid-area: summary;
+  grid-template-areas:
+    "label"
+    "amount"
+    "change"
+    "actions";
+  gap: space(2);
+  background-image: linear-gradient(
+    135deg,
+    translucent(color(primary), 28%),
+    translucent(color(accent), 8%) 60%,
+    transparent
+  );
+
+  @include mq(md) {
+    grid-template-areas:
+      "label  actions"
+      "amount actions"
+      "change actions";
+    grid-template-columns: 1fr auto;
+    align-items: end;
+    padding: space(6);
+  }
+
+  &__label {
+    @include text(small);
+    grid-area: label;
+    color: color(text-muted);
+    font-weight: weight(medium);
+  }
+
+  &__amount {
+    @include text(display);
+    @include numeric;
+    grid-area: amount;
+    color: color(heading);
+  }
+
+  &__change {
+    @include text(small);
+    @include flex($align: baseline, $gap: 2, $wrap: wrap);
+    @include trend;
+    grid-area: change;
+    font-weight: weight(semibold);
+  }
+
+  &__period {
+    color: color(text-muted);
+    font-weight: weight(regular);
+  }
+
+  &__actions {
+    @include grid(2, 3);
+    grid-area: actions;
+    margin-top: space(3);
+
+    @include mq(md) {
+      @include flex($gap: 3);
+      margin-top: 0;
+    }
+  }
+}
+
+.watchlist {
+  grid-area: watchlist;
+
+  &__grid {
+    @include grid-auto(200px, 4);
+  }
+}
+
+.activity {
+  @extend %surface;
+  @include animate(fade-in, slow, 200ms);
+  grid-area: activity;
+}

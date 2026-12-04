@@ -1,0 +1,95 @@
+@use "../abstracts" as *;
+
+%transaction-title {
+  @include text(small);
+  color: color(heading);
+}
+
+%transaction-time {
+  @include text(caption);
+  color: color(text-muted);
+}
+
+%transaction-values {
+  grid-area: values;
+  text-align: end;
+}
+
+%transaction-crypto {
+  @include text(small);
+  @include numeric;
+  font-weight: weight(semibold);
+}
+
+%transaction-fiat {
+  @include text(caption);
+  @include numeric;
+  color: color(text-muted);
+}
+
+%transaction-icon-buy {
+  background-color: translucent(color(positive), 15%);
+  color: color(positive);
+}
+
+%transaction-icon-sell {
+  background-color: translucent(color(negative), 15%);
+  color: color(negative);
+}
+
+@mixin transaction-item($title: title, $values: values) {
+  @extend %transaction-item;
+  @include animate(slide-left);
+  @include stagger(5, 80ms, 150ms);
+
+  &__icon {
+    @extend %transaction-icon;
+
+    &--buy {
+      @extend %transaction-icon-buy;
+    }
+
+    &--sell {
+      @extend %transaction-icon-sell;
+    }
+  }
+
+  &__details {
+    grid-area: details;
+    min-width: 0;
+  }
+
+  &__#{$title} {
+    @extend %transaction-title;
+  }
+
+  &__time {
+    @extend %transaction-time;
+  }
+
+  &__#{$values} {
+    @extend %transaction-values;
+  }
+
+  &__crypto {
+    @extend %transaction-crypto;
+    @include trend;
+  }
+
+  &__fiat {
+    @extend %transaction-fiat;
+  }
+}
+
+.activity-item {
+  @include transaction-item(title, values);
+}
+
+.history-item {
+  @include transaction-item(type, amount);
+}
+
+.activity__list,
+.history-list {
+  @include reset-list;
+}

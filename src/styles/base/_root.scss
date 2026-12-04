@@ -1,0 +1,6 @@
+@use "../abstracts" as *;
+
+:root {
+  @include responsive(--container-pad, $container-padding);
+  --header-h: #{rem($header-height)};
+}

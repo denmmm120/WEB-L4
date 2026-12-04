@@ -1,0 +1,137 @@
+@use "../abstracts" as *;
+
+.asset {
+  @include stack(6);
+
+  &__layout {
+    @include grid-row;
+  }
+}
+
+.asset-hero {
+  @include animate(slide-up);
+  display: grid;
+  grid-template-areas:
+    "title"
+    "price"
+    "actions";
+  gap: space(4);
+
+  @include mq(md) {
+    grid-template-areas:
+      "title actions"
+      "price actions";
+    grid-template-columns: 1fr auto;
+    align-items: end;
+  }
+
+  &__title-wrap {
+    @include flex($align: center, $gap: 3);
+    grid-area: title;
+  }
+
+  &__logo {
+    @include circle(48);
+
+    @include mq(lg) {
+      @include circle(64);
+    }
+  }
+
+  &__logo-img {
+    width: 100%;
+    height: 100%;
+  }
+
+  &__price-wrap {
+    @include flex($align: center, $gap: 3, $wrap: wrap);
+    grid-area: price;
+  }
+
+  &__price {
+    @include text(display);
+    @include numeric;
+    color: color(heading);
+  }
+
+  &__change {
+    @include trend(true);
+    padding: space(1) space(3);
+    border-radius: radius(pill);
+    font-weight: weight(semibold);
+  }
+
+  &__actions {
+    @include grid(2, 3);
+    grid-area: actions;
+
+    @include mq(md) {
+      @include flex($gap: 3);
+    }
+  }
+}
+
+.asset-chart {
+  @extend %surface;
+  @include grid-col(12);
+  @include stack(4);
+
+  @include mq(lg) {
+    @include grid-col(8);
+  }
+
+  &__figure {
+    margin: 0;
+  }
+
+  &__svg {
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+
+  &__line {
+    filter: drop-shadow(0 6px 10px translucent(color(positive), 35%));
+    stroke-dasharray: 1200;
+    animation: draw 1.4s ease(out) both;
+  }
+}
+
+.market-stats {
+  @extend %surface;
+  @include grid-col(12);
+
+  @include mq(lg) {
+    @include grid-col(4);
+  }
+
+  &__list {
+    margin: 0;
+  }
+
+  &__row {
+    @include flex-between(3);
+    padding-block: space(3);
+    border-bottom: 1px solid color(border);
+
+    &:last-child {
+      border-bottom: 0;
+    }
+  }
+
+  &__label {
+    @include text(small);
+    color: color(text-muted);
+  }
+
+  &__value {
+    @include numeric;
+    color: color(heading);
+    font-weight: weight(semibold);
+    text-align: end;
+  }
+}
+
+.transaction-history {
+  @extend %surface;
+}

@@ -1,0 +1,18 @@
+@use "sass:color";
+@use "sass:map";
+@use "../abstracts" as *;
+
+$_light: map.merge(
+  $palette-light,
+  (
+    "surface-alt": color.mix(map.get($palette-light, "bg"), #ffffff, 50%),
+  )
+);
+
+[data-theme="light"] {
+  @each $name, $value in $_light {
+    --c-#{$name}: #{$value};
+  }
+
+  color-scheme: light;
+}

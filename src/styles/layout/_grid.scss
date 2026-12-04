@@ -1,4 +1,44 @@
-// _grid.scss
-@use "../abstracts/mixins" as *;
+@use "sass:map";
+@use "../abstracts" as *;
 
-.container { @include container(); }
+.l-container {
+  @include grid-container;
+}
+
+.l-row {
+  @include grid-row;
+
+  @each $name, $size in (0: 0px, sm: 8px, lg: 32px) {
+    &--gutter-#{$name} {
+      --gutter: #{rem($size)};
+    }
+  }
+
+  &--center {
+    align-items: center;
+  }
+}
+
+.l-col {
+  @include grid-col;
+}
+
+.l-col-auto {
+  @include grid-col(auto);
+}
+
+@for $i from 1 through $grid-columns {
+  .l-col-#{$i} {
+    @include grid-col($i);
+  }
+}
+
+@each $bp in (md, lg) {
+  @include mq($bp) {
+    @for $i from 1 through $grid-columns {
+      .l-col-#{$bp}-#{$i} {
+        @include grid-col($i);
+      }
+    }
+  }
+}

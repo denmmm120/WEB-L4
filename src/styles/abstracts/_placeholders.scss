@@ -1,0 +1,118 @@
+@use "functions" as f;
+@use "mixins" as m;
+
+%surface {
+  padding: f.space(4);
+  border: 1px solid f.color(border);
+  border-radius: f.radius(lg);
+  background-color: f.color(surface);
+
+  @include m.mq(md) {
+    padding: f.space(5);
+  }
+}
+
+%chip {
+  @include m.reset-button;
+  @include m.text(small);
+  @include m.transition(color, background-color, border-color);
+  min-height: f.rem(36);
+  padding: 0 f.space(4);
+  border: 1px solid f.color(border);
+  border-radius: f.radius(pill);
+  color: f.color(text-muted);
+  font-weight: f.weight(semibold);
+  white-space: nowrap;
+
+  @include m.hover {
+    border-color: f.color(border-strong);
+    color: f.color(text);
+  }
+
+  @include m.focus-visible;
+}
+
+%chip-active {
+  border-color: f.color(primary);
+  background-color: f.color(primary);
+  color: f.color(on-primary);
+
+  @include m.hover {
+    border-color: f.color(primary);
+    color: f.color(on-primary);
+  }
+}
+
+%input {
+  @include m.transition(border-color, box-shadow);
+  width: 100%;
+  min-height: f.rem(44);
+  padding: f.space(2) f.space(4);
+  border: 1px solid f.color(border);
+  border-radius: f.radius(md);
+  background-color: f.color(surface-alt);
+  color: f.color(text);
+  font: inherit;
+
+  &::placeholder {
+    color: f.color(text-muted);
+    opacity: 1;
+  }
+
+  @include m.hover {
+    border-color: f.color(border-strong);
+  }
+
+  &:focus-visible {
+    border-color: f.color(primary);
+    outline: none;
+    box-shadow: 0 0 0 3px f.translucent(f.color(primary), 35%);
+  }
+}
+
+%table {
+  @include m.text(small);
+  @include m.numeric;
+  width: 100%;
+  border-collapse: collapse;
+}
+
+%table-cell {
+  padding: f.space(3) f.space(2);
+  border-bottom: 1px solid f.color(border);
+  text-align: start;
+  vertical-align: middle;
+
+  @include m.mq(md) {
+    padding-inline: f.space(4);
+  }
+}
+
+%table-head-cell {
+  @include m.text(caption);
+  color: f.color(text-muted);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+%transaction-item {
+  display: grid;
+  grid-template-areas: "icon details values";
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: f.space(3);
+  padding-block: f.space(3);
+  border-bottom: 1px solid f.color(border);
+
+  &:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+  }
+}
+
+%transaction-icon {
+  @include m.circle(40);
+  @include m.flex-center;
+  grid-area: icon;
+  font-weight: f.weight(bold);
+}

@@ -10,7 +10,8 @@
     "build:vite": "npm run lint && vite build",
     "preview:webpack": "npm run lint && webpack serve --mode=development",
     "preview:vite": "npm run lint && vite preview",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "deploy": "npm run build:vite && gh-pages -d dist --nojekyll"
   },
   "devDependencies": {
     "@babel/core": "^7.23.0",
@@ -20,6 +21,7 @@
     "concurrently": "^8.2.2",
     "css-loader": "^6.8.1",
     "eslint": "^9.8.0",
+    "gh-pages": "^6.3.0",
     "globals": "^17.14.0",
     "html-webpack-plugin": "^5.6.0",
     "json-server": "^0.17.4",

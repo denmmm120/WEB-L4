@@ -1,0 +1,66 @@
+@use "../abstracts" as *;
+
+$_sides: (
+  "":  "",
+  "t": "-block-start",
+  "b": "-block-end",
+  "x": "-inline",
+  "y": "-block",
+);
+
+@each $abbr, $property in (m: margin, p: padding) {
+  @each $side, $suffix in $_sides {
+    @each $key, $_value in $spacers {
+      .u-#{$abbr}#{$side}-#{$key} {
+        #{$property}#{$suffix}: space($key) !important;
+      }
+    }
+  }
+}
+
+.u-mx-auto {
+  margin-inline: auto !important;
+}
+
+@each $key, $_value in $spacers {
+  .u-gap-#{$key} {
+    gap: space($key) !important;
+  }
+}
+
+.u-hidden {
+  display: none !important;
+}
+
+.u-invisible {
+  visibility: hidden !important;
+}
+
+.visually-hidden,
+.u-visually-hidden {
+  @include visually-hidden;
+}
+
+@each $bp in (md, lg) {
+  .u-hidden-#{$bp}-up {
+    @include mq($bp) {
+      display: none !important;
+    }
+  }
+
+  .u-hidden-#{$bp}-down {
+    @include mq($until: $bp) {
+      display: none !important;
+    }
+  }
+}
+
+@each $name in (text-muted, positive, negative) {
+  .u-text-#{$name} {
+    color: color($name) !important;
+  }
+}
+
+.u-truncate {
+  @include truncate;
+}

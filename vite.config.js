@@ -14,6 +14,12 @@ export default defineConfig({
     // EJS templating for repeated blocks: header, footer, crypto card, coin logo
     ViteEjsPlugin({ coins }),
   ],
+  css: {
+    preprocessorOptions: {
+      scss: { api: 'modern-compiler' },
+    },
+    devSourcemap: true,
+  },
   build: {
     outDir: 'dist',
     rollupOptions: {

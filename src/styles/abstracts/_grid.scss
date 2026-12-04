@@ -1,0 +1,56 @@
+@use "sass:map";
+@use "sass:math";
+@use "sass:meta";
+@use "variables" as v;
+@use "functions" as f;
+@use "mixins" as m;
+
+@mixin grid-container($max: v.$container-max) {
+  @include m.container($max);
+}
+
+@mixin grid-row($gutters: v.$grid-gutters, $align: stretch) {
+  @if meta.type-of($gutters) == "map" {
+    @include m.responsive(--gutter, $gutters);
+  } @else {
+    --gutter: #{f.rem($gutters)};
+  }
+
+  display: flex;
+  flex-wrap: wrap;
+  align-items: $align;
+  gap: var(--gutter);
+}
+
+@function grid-width($span, $columns: v.$grid-columns) {
+  @if $span > $columns or $span < 1 {
+    @error "grid-col: span must be between 1 and #{$columns}, got #{$span}.";
+  }
+  @if $span == $columns {
+    @return 100%;
+  }
+  $fraction: math.div($span, $columns);
+  @return calc((100% - #{$columns - 1} * var(--gutter)) * #{$fraction} + #{$span - 1} * var(--gutter));
+}
+
+@mixin grid-col($span: null, $columns: v.$grid-columns) {
+  min-width: 0;
+
+  @if $span == null {
+    flex: 1 1 0;
+  } @else if $span == auto {
+    flex: 0 0 auto;
+    width: auto;
+  } @else {
+    flex: 0 0 grid-width($span, $columns);
+    max-width: grid-width($span, $columns);
+  }
+}
+
+@mixin grid-offset($offset, $columns: v.$grid-columns) {
+  @if $offset == 0 {
+    margin-inline-start: 0;
+  } @else {
+    margin-inline-start: calc(#{grid-width($offset, $columns)} + var(--gutter));
+  }
+}

@@ -1,14 +1,116 @@
-// _variables.scss
-$u-space-1: 4px;
-$u-space-2: 8px;
-$u-space-3: 12px;
-$u-space-4: 16px;
-$u-space-5: 24px;
+$palette-dark: (
+  "bg":            #0b1220,
+  "surface":       #111a2e,
+  "surface-alt":   #17223a,
+  "border":        #24304a,
+  "border-strong": #34425f,
+  "text":          #e2e8f0,
+  "text-muted":    #94a3b8,
+  "heading":       #f8fafc,
+  "primary":       #2563eb,
+  "on-primary":    #ffffff,
+  "accent":        #10b981,
+  "on-accent":     #052e1f,
+  "positive":      #34d399,
+  "negative":      #f87171,
+  "focus":         #38bdf8,
+);
 
-$u-font-base: 16px;
-$u-font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+$palette-light: (
+  "bg":            #f1f5f9,
+  "surface":       #ffffff,
+  "border":        #e2e8f0,
+  "border-strong": #cbd5e1,
+  "text":          #1e293b,
+  "text-muted":    #475569,
+  "heading":       #0f172a,
+  "accent":        #047857,
+  "on-accent":     #ffffff,
+  "positive":      #047857,
+  "negative":      #b91c1c,
+  "focus":         #0284c7,
+);
 
-$u-color-bg: #0f172a;
-$u-color-text: #e2e8f0;
-$u-color-accent: #38bdf8;
-$u-color-muted: #94a3b8;
+$spacers: (
+  0: 0,
+  1: 4px,
+  2: 8px,
+  3: 12px,
+  4: 16px,
+  5: 24px,
+  6: 32px,
+  7: 48px,
+  8: 64px,
+);
+
+$breakpoints: (
+  sm: 360px,
+  md: 768px,
+  lg: 1280px,
+);
+
+$container-max: 1200px;
+$container-padding: (
+  base: 16px,
+  md: 24px,
+  lg: 32px,
+);
+$header-height: 64px;
+
+$grid-columns: 12;
+$grid-gutters: (
+  base: 16px,
+  md: 20px,
+  lg: 24px,
+);
+
+$font-size-root: 16px;
+$font-family-base: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+$font-weights: (
+  regular: 400,
+  medium: 500,
+  semibold: 600,
+  bold: 700,
+);
+
+$type-scale: (
+  "display": (size: 32px, size-lg: 44px, line: 1.15, weight: 700, tracking: -0.02em),
+  "h1":      (size: 24px, size-lg: 32px, line: 1.2,  weight: 700, tracking: -0.01em),
+  "h2":      (size: 18px, size-lg: 20px, line: 1.3,  weight: 600),
+  "h3":      (size: 16px, line: 1.4, weight: 600),
+  "body":    (size: 16px, line: 1.5, weight: 400),
+  "small":   (size: 14px, line: 1.45, weight: 400),
+  "caption": (size: 12px, line: 1.4, weight: 500, tracking: 0.04em),
+);
+
+$radii: (
+  sm: 6px,
+  md: 10px,
+  lg: 16px,
+  pill: 999px,
+);
+
+$shadows: (
+  sm: 0 1px 2px rgb(0 0 0 / 0.25),
+  md: 0 8px 24px rgb(0 0 0 / 0.25),
+  lg: 0 16px 48px rgb(0 0 0 / 0.35),
+);
+
+$z-layers: (
+  base: 1,
+  dropdown: 100,
+  header: 200,
+  skip-link: 1000,
+);
+
+$durations: (
+  fast: 150ms,
+  base: 250ms,
+  slow: 450ms,
+);
+
+$easings: (
+  standard: cubic-bezier(0.2, 0, 0, 1),
+  out: cubic-bezier(0, 0, 0.2, 1),
+  in: cubic-bezier(0.4, 0, 1, 1),
+);

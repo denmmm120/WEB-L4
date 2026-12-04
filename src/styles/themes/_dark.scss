@@ -1,0 +1,13 @@
+@use "../abstracts" as *;
+
+@mixin theme-vars($palette) {
+  @each $name, $value in $palette {
+    --c-#{$name}: #{$value};
+  }
+}
+
+:root,
+[data-theme="dark"] {
+  @include theme-vars($palette-dark);
+  color-scheme: dark;
+}

@@ -1,0 +1,61 @@
+@use "../abstracts" as *;
+
+.btn {
+  @include reset-button;
+  @include flex-center(2);
+  @include text(small);
+  @include transition(background-color, border-color, color, transform);
+  display: inline-flex;
+  min-height: rem(44);
+  padding: 0 space(5);
+  border: 1px solid transparent;
+  border-radius: radius(md);
+  font-weight: weight(semibold);
+  white-space: nowrap;
+
+  &:active {
+    transform: translateY(1px);
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  &--primary {
+    @include button-variant(primary, on-primary);
+  }
+
+  &--accent {
+    @include button-variant(accent, on-accent);
+  }
+
+  &--outline,
+  &--ghost {
+    background-color: transparent;
+    color: color(text);
+
+    @include hover {
+      background-color: color(surface-alt);
+    }
+  }
+
+  &--outline {
+    border-color: color(border-strong);
+
+    &[aria-pressed="true"] {
+      border-color: color(primary);
+      color: color(heading);
+    }
+  }
+
+  &--ghost {
+    color: color(text-muted);
+  }
+
+  &--small {
+    min-height: rem(32);
+    padding: 0 space(3);
+    border-radius: radius(sm);
+  }
+}

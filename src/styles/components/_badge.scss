@@ -1,0 +1,22 @@
+@use "../abstracts" as *;
+
+.badge {
+  @include text(caption);
+  @include flex($align: center, $gap: 2);
+  display: inline-flex;
+  padding: space(1) space(3);
+  border-radius: radius(pill);
+  background-color: color(surface-alt);
+  color: color(text-muted);
+
+  &::before {
+    content: "";
+    @include circle(6);
+    background-color: currentcolor;
+  }
+
+  &--success {
+    background-color: translucent(color(positive), 14%);
+    color: color(positive);
+  }
+}

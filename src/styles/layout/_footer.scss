@@ -1,4 +1,73 @@
-// _footer.scss
-@use "../abstracts/mixins" as *;
+@use "../abstracts" as *;
 
-.u-footer { @include container(); padding: 24px 0; border-top: 1px solid rgba(255,255,255,.1); margin-top: 40px; }
+.footer {
+  margin-top: space(8);
+  padding-block: space(6);
+  border-top: 1px solid color(border);
+  background-color: color(surface);
+
+  &__container {
+    @include container;
+    @include stack(4);
+
+    @include mq(md) {
+      flex-direction: row;
+      align-items: flex-start;
+      justify-content: space-between;
+    }
+  }
+
+  &__copy {
+    @include text(small);
+    color: color(text-muted);
+  }
+
+  &__links {
+    @include reset-list;
+    @include flex($gap: 5, $wrap: wrap);
+  }
+
+  &__item {
+    @include text(small);
+  }
+
+  &__link {
+    @include transition(color);
+    display: inline-block;
+    color: color(text-muted);
+    border-radius: radius(sm);
+
+    @include hover {
+      color: color(text);
+    }
+  }
+
+  &__legal &__link {
+    list-style: none;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    &::after {
+      content: " ▾";
+      display: inline-block;
+      @include transition(transform);
+    }
+  }
+
+  &__legal[open] &__link {
+    color: color(text);
+
+    &::after {
+      transform: rotate(180deg);
+    }
+  }
+
+  &__legal-text {
+    @include animate(fade-in);
+    max-width: 36ch;
+    margin-top: space(2);
+    color: color(text-muted);
+  }
+}

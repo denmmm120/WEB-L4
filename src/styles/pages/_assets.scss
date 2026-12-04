@@ -1,0 +1,24 @@
+@use "../abstracts" as *;
+
+.assets-toolbar {
+  @include stack(4);
+  @include animate(slide-down);
+  margin-bottom: space(5);
+
+  @include mq(md) {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+.assets-market {
+  @extend %surface;
+  @include animate(appear, slow, 100ms);
+  padding: 0;
+  overflow-x: auto;
+
+  @include mq(md) {
+    padding: space(2);
+  }
+}

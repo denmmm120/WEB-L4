@@ -1,0 +1,97 @@
+@use "../abstracts" as *;
+
+.crypto-card {
+  @extend %surface;
+  @include transition(transform, border-color, box-shadow);
+  @include animate(appear);
+  @include stagger(6);
+  position: relative;
+  display: grid;
+  grid-template-areas:
+    "header header"
+    "price  change"
+    "spark  spark";
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: space(3);
+
+  @include hover {
+    border-color: translucent(color(primary), 55%);
+    box-shadow: shadow(md);
+    transform: translateY(-2px);
+  }
+
+  &__header {
+    @include flex($align: center, $gap: 3);
+    grid-area: header;
+    min-width: 0;
+  }
+
+  &__logo {
+    @include circle(32);
+  }
+
+  &__meta {
+    min-width: 0;
+  }
+
+  &__title {
+    @include text(h3);
+    @include truncate;
+  }
+
+  &__link {
+    border-radius: radius(sm);
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: radius(lg);
+    }
+
+    &:focus-visible {
+      outline: none;
+
+      &::after {
+        @include focus-ring;
+      }
+    }
+  }
+
+  &__ticker {
+    @include text(caption);
+    color: color(text-muted);
+  }
+
+  &__sparkline {
+    grid-area: spark;
+    width: 100%;
+    height: rem(36);
+  }
+
+  &__sparkline-line {
+    vector-effect: non-scaling-stroke;
+  }
+
+  &__body {
+    display: contents;
+  }
+
+  &__price {
+    @include text(h2);
+    @include numeric;
+    grid-area: price;
+    color: color(heading);
+  }
+
+  &__change {
+    @include text(small);
+    @include trend(true);
+    grid-area: change;
+    justify-self: end;
+    padding: space(1) space(2);
+    border-radius: radius(pill);
+    font-weight: weight(semibold);
+  }
+}

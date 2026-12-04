@@ -1,0 +1,38 @@
+@use "../abstracts" as *;
+
+.filter-group {
+  @include flex($gap: 2);
+  overflow-x: auto;
+  padding-bottom: space(1);
+  scrollbar-width: none;
+
+  &__btn {
+    @extend %chip;
+
+    &--active {
+      @extend %chip-active;
+    }
+  }
+}
+
+.timeframe-group {
+  @include flex($gap: 1);
+  align-self: flex-start;
+  max-width: 100%;
+  overflow-x: auto;
+  padding: space(1);
+  border-radius: radius(pill);
+  background-color: color(surface-alt);
+  scrollbar-width: none;
+
+  &__btn {
+    @extend %chip;
+    min-height: rem(32);
+    padding-inline: space(3);
+    border-color: transparent;
+
+    &--active {
+      @extend %chip-active;
+    }
+  }
+}

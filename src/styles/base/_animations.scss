@@ -1,0 +1,98 @@
+@use "sass:map";
+@use "../abstracts" as *;
+
+$_offset: rem(16);
+
+$_slides: (
+  up: 0 $_offset,
+  down: 0 calc(#{$_offset} * -1),
+  left: $_offset 0,
+  right: calc(#{$_offset} * -1) 0,
+);
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(#{rem(8)}) scale(0.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fade-out {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+  }
+}
+
+@each $direction, $offset in $_slides {
+  @keyframes slide-#{$direction} {
+    from {
+      opacity: 0;
+      transform: translate($offset...);
+    }
+
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1200;
+  }
+
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+$_names: (appear, fade-in, fade-out, slide-up, slide-down, slide-left, slide-right);
+
+@each $name in $_names {
+  .a-#{$name} {
+    @include animate($name);
+  }
+}
+
+@for $i from 1 through 5 {
+  .a-delay-#{$i} {
+    animation-delay: $i * 100ms;
+  }
+}
+
+@each $speed in (fast, slow) {
+  .a-duration-#{$speed} {
+    animation-duration: duration($speed);
+  }
+}
+
+@include reduced-motion {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

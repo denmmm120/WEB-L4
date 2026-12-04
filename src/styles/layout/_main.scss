@@ -1,0 +1,23 @@
+@use "../abstracts" as *;
+
+.page {
+  @include flex(column);
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+.main {
+  @include container;
+  flex: 1 0 auto;
+  @include responsive(padding-top, (base: 24px, lg: 40px));
+
+  &__title {
+    @include text(h1);
+    margin-bottom: space(5);
+  }
+}
+
+.section-title {
+  @include text(h2);
+  margin-bottom: space(4);
+}

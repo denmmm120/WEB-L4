@@ -1,6 +1,87 @@
-// _functions.scss
+@use "sass:map";
 @use "sass:math";
+@use "sass:meta";
+@use "sass:string";
+@use "variables" as v;
 
-@function rem($px, $base: 16) {
-  @return math.div($px, $base) * 1rem;
+@function rem($value, $base: v.$font-size-root) {
+  @if meta.type-of($value) != "number" {
+    @error "rem() expects a number, got `#{$value}`.";
+  }
+  @if math.unit($value) == "rem" or $value == 0 {
+    @return $value;
+  }
+  @if math.is-unitless($value) {
+    $value: $value * 1px;
+  }
+  @return math.div($value, $base) * 1rem;
+}
+
+@function fluid($min, $max, $from: sm, $to: lg) {
+  $min-vw: bp($from);
+  $max-vw: bp($to);
+  $slope: math.div($max - $min, $max-vw - $min-vw);
+  $intercept: $min - $slope * $min-vw;
+
+  @return clamp(#{rem($min)}, #{rem($intercept)} + #{$slope * 100vw}, #{rem($max)});
+}
+
+@function token($map, $key, $name) {
+  @if not map.has-key($map, $key) {
+    @error "Unknown #{$name} `#{$key}`. Available: #{map.keys($map)}";
+  }
+  @return map.get($map, $key);
+}
+
+@function space($key) {
+  @return rem(token(v.$spacers, $key, "spacer"));
+}
+
+@function bp($key) {
+  @return token(v.$breakpoints, $key, "breakpoint");
+}
+
+@function radius($key) {
+  @return rem(token(v.$radii, $key, "radius"));
+}
+
+@function shadow($key) {
+  @return token(v.$shadows, $key, "shadow");
+}
+
+@function z($key) {
+  @return token(v.$z-layers, $key, "z-layer");
+}
+
+@function duration($key) {
+  @return token(v.$durations, $key, "duration");
+}
+
+@function ease($key) {
+  @return token(v.$easings, $key, "easing");
+}
+
+@function weight($key) {
+  @return token(v.$font-weights, $key, "font weight");
+}
+
+@function color($name) {
+  $_check: token(v.$palette-dark, $name, "color");
+  @return var(--c-#{$name});
+}
+
+@function mix-color($color-1, $color-2, $weight: 50%) {
+  @return string.unquote("color-mix(in srgb, #{$color-1} #{$weight}, #{$color-2})");
+}
+
+@function tint($color, $amount: 10%) {
+  @return mix-color($color, white, 100% - $amount);
+}
+
+@function shade($color, $amount: 10%) {
+  @return mix-color($color, black, 100% - $amount);
+}
+
+@function translucent($color, $opacity) {
+  @return mix-color($color, transparent, $opacity);
 }

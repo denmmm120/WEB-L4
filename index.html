@@ -5,11 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="CryptoTrack dashboard: portfolio balance, market watchlist and recent activity." />
     <title data-i18n="meta.dashboardTitle">CryptoTrack — Dashboard</title>
+    <link rel="stylesheet" href="./src/styles/main.scss" />
+    <script>document.documentElement.classList.add('js');</script>
+    <script type="module" src="./src/js/app.js"></script>
   </head>
   <body class="page page--dashboard">
     <%- include('src/partials/header.ejs', { page: 'dashboard' }) %>
 
-    <main class="main" id="main-content">
+    <main class="main main--dashboard" id="main-content">
       <h1 class="main__title visually-hidden" data-i18n="dashboard.title">Dashboard</h1>
 
       <section class="portfolio-summary" aria-labelledby="portfolio-heading">

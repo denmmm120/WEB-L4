@@ -1,0 +1,101 @@
+@use "../abstracts" as *;
+
+.assets-table {
+  @extend %table;
+
+  &__th,
+  &__td {
+    @extend %table-cell;
+
+    &:nth-child(n + 3) {
+      text-align: end;
+    }
+
+    &:nth-child(1),
+    &:nth-child(5),
+    &:nth-child(6),
+    &:nth-child(7) {
+      @include mq($until: md) {
+        display: none;
+      }
+    }
+
+    &:nth-child(5) {
+      @include mq(md, lg) {
+        display: none;
+      }
+    }
+  }
+
+  &__th {
+    @extend %table-head-cell;
+  }
+
+  &__row {
+    @include transition(background-color);
+
+    @include hover {
+      background-color: color(surface-alt);
+    }
+
+    &:last-child > * {
+      border-bottom: 0;
+    }
+  }
+
+  &__asset {
+    color: color(heading);
+    font-weight: weight(semibold);
+  }
+
+  &__logo {
+    @include circle(28);
+    display: inline-block;
+    margin-right: space(3);
+    vertical-align: middle;
+
+    @include mq(md) {
+      @include circle(32);
+    }
+  }
+
+  &__link {
+    border-radius: radius(sm);
+    vertical-align: middle;
+
+    @include hover {
+      color: color(primary);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+  }
+
+  &__change {
+    @include trend;
+    font-weight: weight(semibold);
+  }
+}
+
+.wallets-table {
+  @extend %table;
+
+  &__caption {
+    @include text(small);
+    padding-bottom: space(2);
+    color: color(text-muted);
+    text-align: start;
+  }
+
+  &__th,
+  &__td {
+    @extend %table-cell;
+  }
+
+  &__th {
+    @extend %table-head-cell;
+  }
+
+  tr:last-child &__td {
+    border-bottom: 0;
+  }
+}

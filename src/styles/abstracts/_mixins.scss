@@ -1,21 +1,236 @@
-// _mixins.scss
-@mixin container($max: 1200px) {
+@use "sass:list";
+@use "sass:map";
+@use "sass:math";
+@use "sass:meta";
+@use "variables" as v;
+@use "functions" as f;
+
+@function _gap($value) {
+  @if meta.type-of($value) == "list" {
+    $result: ();
+    @each $item in $value {
+      $result: list.append($result, _gap($item), space);
+    }
+    @return $result;
+  }
+  @if meta.type-of($value) == "number" and math.is-unitless($value) {
+    @return f.space($value);
+  }
+  @return $value;
+}
+
+@mixin mq($from: null, $until: null) {
+  @if $from and $until {
+    @media (min-width: f.bp($from)) and (max-width: f.bp($until) - 0.02px) {
+      @content;
+    }
+  } @else if $from {
+    @media (min-width: f.bp($from)) {
+      @content;
+    }
+  } @else if $until {
+    @media (max-width: f.bp($until) - 0.02px) {
+      @content;
+    }
+  }
+}
+
+@mixin responsive($property, $values) {
+  @each $bp, $value in $values {
+    @if meta.type-of($value) == "number" and math.unit($value) == "px" {
+      $value: f.rem($value);
+    }
+    @if $bp == base {
+      #{$property}: $value;
+    } @else {
+      @include mq($bp) {
+        #{$property}: $value;
+      }
+    }
+  }
+}
+
+@mixin container($max: v.$container-max) {
   width: 100%;
-  max-width: $max;
+  max-width: calc(#{f.rem($max)} + var(--container-pad) * 2);
   margin-inline: auto;
-  padding-inline: 16px;
+  padding-inline: var(--container-pad);
 }
 
-@mixin flex-center($gap: 8px) {
+@mixin container-padding($max: v.$container-max) {
+  padding-inline: max(var(--container-pad), calc((100% - #{f.rem($max)}) / 2));
+}
+
+@mixin flex($direction: row, $align: null, $justify: null, $gap: null, $wrap: null) {
   display: flex;
-  align-items: center;
-  gap: $gap;
+
+  @if $direction != row {
+    flex-direction: $direction;
+  }
+  @if $align {
+    align-items: $align;
+  }
+  @if $justify {
+    justify-content: $justify;
+  }
+  @if $gap {
+    gap: _gap($gap);
+  }
+  @if $wrap {
+    flex-wrap: $wrap;
+  }
 }
 
-@mixin respond($breakpoint) {
-  @if $breakpoint == md {
-    @media (min-width: 768px) { @content; }
-  } @else if $breakpoint == lg {
-    @media (min-width: 1280px) { @content; }
+@mixin flex-center($gap: null) {
+  @include flex($align: center, $justify: center, $gap: $gap);
+}
+
+@mixin flex-between($gap: null) {
+  @include flex($align: center, $justify: space-between, $gap: $gap);
+}
+
+@mixin stack($gap: 4) {
+  @include flex(column, $gap: $gap);
+}
+
+@mixin grid($columns: 1, $gap: 4) {
+  display: grid;
+  grid-template-columns: repeat($columns, minmax(0, 1fr));
+  gap: _gap($gap);
+}
+
+@mixin grid-auto($min: 240px, $gap: 4, $mode: auto-fill) {
+  display: grid;
+  grid-template-columns: repeat($mode, minmax(min(#{f.rem($min)}, 100%), 1fr));
+  gap: _gap($gap);
+}
+
+@mixin text($style) {
+  $s: f.token(v.$type-scale, $style, "text style");
+  $size: map.get($s, size);
+  $size-lg: map.get($s, size-lg);
+
+  @if $size-lg and $size-lg != $size {
+    font-size: f.fluid($size, $size-lg);
+  } @else {
+    font-size: f.rem($size);
+  }
+
+  line-height: map.get($s, line);
+  font-weight: map.get($s, weight);
+
+  @if map.has-key($s, tracking) {
+    letter-spacing: map.get($s, tracking);
+  }
+}
+
+@mixin truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@mixin numeric {
+  font-variant-numeric: tabular-nums;
+}
+
+@mixin reset-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@mixin reset-button {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+@mixin focus-ring($offset: 2px) {
+  outline: 2px solid f.color(focus);
+  outline-offset: $offset;
+}
+
+@mixin focus-visible($offset: 2px) {
+  &:focus-visible {
+    @include focus-ring($offset);
+  }
+}
+
+@mixin visually-hidden {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  clip-path: inset(50%) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+@mixin hover {
+  @media (hover: hover) {
+    &:hover {
+      @content;
+    }
+  }
+}
+
+@mixin trend($with-background: false) {
+  @each $trend in (positive, negative) {
+    &--#{$trend} {
+      color: f.color($trend);
+
+      @if $with-background {
+        background-color: f.translucent(f.color($trend), 14%);
+      }
+    }
+  }
+}
+
+@mixin button-variant($background, $foreground) {
+  background-color: f.color($background);
+  color: f.color($foreground);
+
+  @include hover {
+    background-color: f.shade(f.color($background), 15%);
+  }
+}
+
+@mixin circle($size) {
+  flex: none;
+  width: f.rem($size);
+  height: f.rem($size);
+  border-radius: 50%;
+}
+
+@mixin transition($properties...) {
+  $list: ();
+  @each $property in $properties {
+    $list: list.append($list, $property f.duration(base) f.ease(standard), comma);
+  }
+  transition: $list;
+}
+
+@mixin animate($name, $duration: base, $delay: 0ms, $easing: out) {
+  animation: $name f.duration($duration) f.ease($easing) $delay both;
+}
+
+@mixin stagger($count: 6, $step: 60ms, $start: 0ms) {
+  @for $i from 1 through $count {
+    &:nth-child(#{$i}) {
+      animation-delay: $start + $step * ($i - 1);
+    }
+  }
+}
+
+@mixin reduced-motion {
+  @media (prefers-reduced-motion: reduce) {
+    @content;
   }
 }

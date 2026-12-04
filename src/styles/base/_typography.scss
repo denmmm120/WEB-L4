@@ -1,6 +1,56 @@
-// _typography.scss
-@use "../abstracts/functions" as *;
+@use "../abstracts" as *;
 
-h1 { font-size: rem(32); }
-h2 { font-size: rem(24); }
-p  { font-size: rem(16); line-height: 1.6; }
+body {
+  @include text(body);
+  background-color: color(bg);
+  color: color(text);
+  font-family: $font-family-base;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizelegibility;
+}
+
+h1,
+h2,
+h3 {
+  color: color(heading);
+  text-wrap: balance;
+}
+
+h1 {
+  @include text(h1);
+}
+
+h2 {
+  @include text(h2);
+}
+
+h3 {
+  @include text(h3);
+}
+
+p {
+  text-wrap: pretty;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+strong {
+  font-weight: weight(semibold);
+}
+
+data,
+time {
+  @include numeric;
+}
+
+:focus-visible {
+  @include focus-ring;
+}
+
+::selection {
+  background-color: translucent(color(primary), 45%);
+  color: color(heading);
+}

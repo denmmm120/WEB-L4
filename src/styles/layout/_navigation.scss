@@ -1,0 +1,52 @@
+@use "../abstracts" as *;
+
+.nav {
+  grid-area: nav;
+
+  .js & {
+    display: none;
+
+    @include mq(md) {
+      display: block;
+    }
+  }
+
+  .js &--open {
+    display: block;
+    @include animate(slide-down, fast);
+  }
+
+  &__list {
+    @include reset-list;
+    @include stack(1);
+    padding-block: space(2) space(4);
+
+    @include mq(md) {
+      flex-direction: row;
+      padding-block: 0;
+    }
+  }
+
+  &__link {
+    @include transition(color, background-color);
+    display: block;
+    padding: space(3) space(4);
+    border-radius: radius(md);
+    color: color(text-muted);
+    font-weight: weight(medium);
+
+    @include mq(md) {
+      padding: space(2) space(3);
+    }
+
+    @include hover {
+      background-color: color(surface-alt);
+      color: color(text);
+    }
+
+    &--active {
+      background-color: translucent(color(primary), 18%);
+      color: color(heading);
+    }
+  }
+}
